@@ -69,6 +69,10 @@ export const ENGINEERING_CHALLENGES = [
   {
     title: 'Revision Management',
     description: 'Keeping downstream engineering schedules synchronized whenever drawing revisions occur creates ongoing administrative overhead.'
+  },
+  {
+    title: 'Foreign Language P&IDs',
+    description: 'Process P&IDs in German, Spanish, Portuguese and Italian, and generate structured English engineering deliverables in minutes.'
   }
 ];
 

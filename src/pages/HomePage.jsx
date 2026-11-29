@@ -119,7 +119,7 @@ export default function HomePage({ navigate, onOpenDemoModal }) {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-5">
           {ENGINEERING_CHALLENGES.map((item, idx) => (
             <div key={idx} className="p-6 rounded-xl border border-slate-200 bg-white space-y-2.5">
               <span className="text-xs font-mono text-slate-400">0{idx + 1}</span>
