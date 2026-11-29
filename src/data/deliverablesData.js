@@ -1,92 +1,152 @@
-// High-level overview of the 6 EPC Engineering Deliverables
-export const DELIVERABLES_META = [
+export const DELIVERABLES_LIST = [
   {
     id: 'instrument-index',
     name: 'Instrument Index',
-    shortDescription: 'Structured schedule of sensing, transmitting, indicating, and controlling instruments interpreted from P&IDs.',
-    keyAttributes: [
-      'Instrument identifiers & loop numbers',
-      'Service descriptions & process locations',
-      'Instrument types & ISA-5.1 classifications',
-      'Signal types & associated equipment'
-    ]
+    description: 'Structured register of plant instrumentation tags and attributes.',
+    icon: 'Compass'
   },
   {
     id: 'line-list',
     name: 'Line List',
-    shortDescription: 'Master process and utility piping schedule detailing line designations, specifications, and process routing.',
-    keyAttributes: [
-      'Line designations & nominal pipe sizes',
-      'Fluid service codes & piping classes',
-      'Insulation & heat tracing requirements',
-      'Process origin and destination endpoints'
-    ]
+    description: 'Organized schedule of process and utility piping lines.',
+    icon: 'GitCommit'
   },
   {
     id: 'equipment-list',
     name: 'Equipment List',
-    shortDescription: 'Comprehensive directory of static and rotary mechanical equipment identified across the drawing package.',
-    keyAttributes: [
-      'Equipment identifiers & descriptions',
-      'Design & operating callout parameters',
-      'Nozzle counts and connection details',
-      'Modular skid vs. field-erected boundaries'
-    ]
+    description: 'Consolidated directory of mechanical and process equipment.',
+    icon: 'Box'
   },
   {
     id: 'skid-information',
     name: 'Skid Information',
-    shortDescription: 'Isolation and cataloging of packaged modular skids, vendor scopes, and battery limit tie-in interfaces.',
-    keyAttributes: [
-      'Skid designations & package boundaries',
-      'Skid-mounted equipment & instrumentation',
-      'Vendor scope demarcation details',
-      'Process and utility tie-in points'
-    ]
+    description: 'Clear organization of packaged skids and associated items.',
+    icon: 'Layers'
   },
   {
     id: 'piping-mto',
-    name: 'Piping Material Take-Off (MTO)',
-    shortDescription: 'Organized quantification of inline piping components, valves, and specialty fittings extracted from drawings.',
-    keyAttributes: [
-      'Manual, actuated, and check valves',
-      'Control and safety relief valves',
-      'Inline specialty items & strainers',
-      'Grouping by size and piping class'
-    ]
+    name: 'Piping Material Take-Off',
+    description: 'Structured summary of piping components and quantities.',
+    icon: 'Wrench'
+  },
+  {
+    id: 'io-list',
+    name: 'DCS / PLC I/O List',
+    description: 'Organized input and output signal allocations for control systems.',
+    icon: 'Cpu'
+  },
+  {
+    id: 'control-loop-schedule',
+    name: 'Control Loop Schedule',
+    description: 'Structured mapping of connected control loop relationships.',
+    icon: 'Activity'
   },
   {
     id: 'valve-schedule',
     name: 'Valve Schedule',
-    shortDescription: 'Detailed valve register cataloging manual, control, shutdown, and pressure relief valves across all lines.',
-    keyAttributes: [
-      'Valve identifiers & body types',
-      'Actuation & fail-safe classifications',
-      'Associated piping line references',
-      'Normal operating positions'
-    ]
+    description: 'Comprehensive register of plant valves and classifications.',
+    icon: 'Sliders'
   }
 ];
 
-export const WORKFLOW_STAGES = [
+export const TOOLS_OFFERING = [
   {
-    step: '01',
-    name: 'Upload Drawings',
-    description: 'Upload P&IDs, legend sheets, and project piping specifications in vector PDF or scanned formats.'
+    id: 'instrument-index-tool',
+    name: 'Instrument Index Generator',
+    description: 'Generate structured instrument indexes directly from engineering drawings.',
+    deliverable: 'Instrument Index',
+    icon: 'Compass'
   },
   {
-    step: '02',
-    name: 'AI Analysis',
-    description: 'Extract symbols, text annotations, instrument bubbles, valves, and equipment boundaries accurately.'
+    id: 'line-list-tool',
+    name: 'Line List Generator',
+    description: 'Create organized piping line lists for process and utility systems.',
+    deliverable: 'Line List',
+    icon: 'GitCommit'
   },
   {
-    step: '03',
-    name: 'Connect Topology',
-    description: 'Link equipment, piping streams, and off-page connectors across multiple drawing sheets.'
+    id: 'equipment-list-tool',
+    name: 'Equipment List Generator',
+    description: 'Compile consolidated equipment schedules across project sheets.',
+    deliverable: 'Equipment List',
+    icon: 'Box'
   },
   {
-    step: '04',
-    name: 'Generate & Validate',
-    description: 'Run automated consistency checks and export structured Excel and CSV EPC deliverables.'
+    id: 'skid-info-tool',
+    name: 'Skid Information Generator',
+    description: 'Organize packaged skid equipment and boundary information.',
+    deliverable: 'Skid Information',
+    icon: 'Layers'
+  },
+  {
+    id: 'piping-mto-tool',
+    name: 'Piping MTO Generator',
+    description: 'Produce structured piping material take-off summaries.',
+    deliverable: 'Piping Material Take-Off',
+    icon: 'Wrench'
+  },
+  {
+    id: 'io-list-tool',
+    name: 'DCS / PLC I/O List Generator',
+    description: 'Organize control system I/O signal lists efficiently.',
+    deliverable: 'DCS / PLC I/O List',
+    icon: 'Cpu'
+  },
+  {
+    id: 'control-loop-tool',
+    name: 'Control Loop Schedule Generator',
+    description: 'Build structured control loop schedules from drawing data.',
+    deliverable: 'Control Loop Schedule',
+    icon: 'Activity'
+  },
+  {
+    id: 'valve-schedule-tool',
+    name: 'Valve Schedule Generator',
+    description: 'Generate standardized valve schedules for EPC documentation.',
+    deliverable: 'Valve Schedule',
+    icon: 'Sliders'
+  }
+];
+
+export const SERVICES_OFFERING = [
+  {
+    id: 'instrument-index-service',
+    name: 'Instrument Index Preparation',
+    description: 'Dedicated preparation of structured instrument index deliverables.'
+  },
+  {
+    id: 'line-list-service',
+    name: 'Line List Preparation',
+    description: 'Organized piping line list documentation prepared for your project.'
+  },
+  {
+    id: 'equipment-list-service',
+    name: 'Equipment List Preparation',
+    description: 'Consolidated mechanical and process equipment schedules.'
+  },
+  {
+    id: 'skid-info-service',
+    name: 'Skid Information Preparation',
+    description: 'Structured documentation for packaged skids and interfaces.'
+  },
+  {
+    id: 'piping-mto-service',
+    name: 'Piping MTO Preparation',
+    description: 'Accurate piping material take-off preparation from drawings.'
+  },
+  {
+    id: 'io-list-service',
+    name: 'DCS / PLC I/O List Preparation',
+    description: 'Prepared control system I/O allocation schedules.'
+  },
+  {
+    id: 'control-loop-service',
+    name: 'Control Loop Schedule Preparation',
+    description: 'Structured control loop schedules prepared for engineering review.'
+  },
+  {
+    id: 'valve-schedule-service',
+    name: 'Valve Schedule Preparation',
+    description: 'Comprehensive valve schedule preparation aligned with project needs.'
   }
 ];

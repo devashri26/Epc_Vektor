@@ -22,7 +22,7 @@ export default function Navbar({ currentPath, navigate, onOpenDemoModal }) {
   return (
     <header className={`sticky top-0 z-40 transition-all duration-200 bg-white ${
       isScrolled 
-        ? 'border-b border-slate-200/90 shadow-subtle py-2.5' 
+        ? 'border-b border-slate-200 shadow-subtle py-2.5' 
         : 'border-b border-slate-200 py-3.5'
     }`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -36,16 +36,16 @@ export default function Navbar({ currentPath, navigate, onOpenDemoModal }) {
           >
             <img 
               src="/vektorepc-logo.png" 
-              alt="VektorEPC Logo" 
+              alt="VEKTOR EPC Logo" 
               className="w-8 h-8 object-contain"
             />
-            <span className="text-xl font-bold tracking-tight text-[#0D1F4F] font-display">
-              Vektor<span className="text-[#4B74FF]">EPC</span>
+            <span className="text-xl font-bold tracking-tight text-[#142B45] font-display">
+              VEKTOR <span className="text-[#28639A]">EPC</span>
             </span>
           </a>
 
-          {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center space-x-1 lg:space-x-2">
+          {/* Desktop 7-Item Navigation */}
+          <nav className="hidden lg:flex items-center space-x-1">
             {COMPANY_INFO.navLinks.map((link) => {
               const isActive = currentPath === link.href;
               return (
@@ -55,8 +55,8 @@ export default function Navbar({ currentPath, navigate, onOpenDemoModal }) {
                   onClick={(e) => handleNavClick(link.href, e)}
                   className={`px-3 py-1.5 text-sm transition-colors ${
                     isActive 
-                      ? 'text-[#4B74FF] font-semibold border-b-2 border-[#4B74FF]' 
-                      : 'text-slate-600 hover:text-[#0D1F4F]'
+                      ? 'text-[#28639A] font-semibold border-b-2 border-[#28639A]' 
+                      : 'text-slate-600 hover:text-[#142B45]'
                   }`}
                 >
                   {link.name}
@@ -66,21 +66,21 @@ export default function Navbar({ currentPath, navigate, onOpenDemoModal }) {
           </nav>
 
           {/* Right CTA Button */}
-          <div className="hidden md:flex items-center">
+          <div className="hidden lg:flex items-center">
             <button
               onClick={() => onOpenDemoModal()}
-              className="inline-flex items-center px-4 py-2 rounded-lg bg-[#0D1F4F] hover:bg-[#4B74FF] text-white text-xs font-semibold tracking-wide transition-colors shadow-sm"
+              className="inline-flex items-center px-4 py-2 rounded-lg bg-[#142B45] hover:bg-[#28639A] text-white text-xs font-semibold tracking-wide transition-colors shadow-sm"
             >
               Request a Demo
             </button>
           </div>
 
           {/* Mobile Menu Toggle */}
-          <div className="flex md:hidden items-center">
+          <div className="flex lg:hidden items-center">
             <button
               type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 rounded text-slate-700 hover:text-[#0D1F4F]"
+              className="p-2 rounded text-slate-700 hover:text-[#142B45]"
               aria-label="Toggle navigation"
             >
               {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -91,7 +91,7 @@ export default function Navbar({ currentPath, navigate, onOpenDemoModal }) {
 
       {/* Mobile Navigation Drawer */}
       {mobileMenuOpen && (
-        <div className="md:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-5 space-y-1">
+        <div className="lg:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-5 space-y-1">
           {COMPANY_INFO.navLinks.map((link) => {
             const isActive = currentPath === link.href;
             return (
@@ -100,7 +100,7 @@ export default function Navbar({ currentPath, navigate, onOpenDemoModal }) {
                 href={link.href}
                 onClick={(e) => handleNavClick(link.href, e)}
                 className={`block px-3 py-2.5 rounded text-sm ${
-                  isActive ? 'text-[#4B74FF] font-semibold bg-slate-50' : 'text-slate-700 hover:text-[#0D1F4F]'
+                  isActive ? 'text-[#28639A] font-semibold bg-[#F4F6F8]' : 'text-slate-700 hover:text-[#142B45]'
                 }`}
               >
                 {link.name}
@@ -113,7 +113,7 @@ export default function Navbar({ currentPath, navigate, onOpenDemoModal }) {
                 setMobileMenuOpen(false);
                 onOpenDemoModal();
               }}
-              className="w-full py-2.5 rounded-lg bg-[#0D1F4F] text-white text-xs font-semibold flex items-center justify-center"
+              className="w-full py-2.5 rounded-lg bg-[#142B45] text-white text-xs font-semibold flex items-center justify-center"
             >
               Request a Demo
               <ArrowRight className="w-3.5 h-3.5 ml-1.5" />

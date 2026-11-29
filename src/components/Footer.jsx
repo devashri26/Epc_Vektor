@@ -1,7 +1,7 @@
 import React from 'react';
-import { ArrowRight, Mail, Phone, MapPin } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { COMPANY_INFO } from '../data/companyData';
-import { DELIVERABLES_META } from '../data/deliverablesData';
+import { DELIVERABLES_LIST } from '../data/deliverablesData';
 
 export default function Footer({ navigate, onOpenDemoModal }) {
   const handleNavClick = (href, e) => {
@@ -11,7 +11,7 @@ export default function Footer({ navigate, onOpenDemoModal }) {
   };
 
   return (
-    <footer className="bg-[#0B121C] text-slate-400 border-t border-slate-800">
+    <footer className="bg-[#101B28] text-slate-400 border-t border-slate-800">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
           
@@ -21,20 +21,20 @@ export default function Footer({ navigate, onOpenDemoModal }) {
               <div className="w-8 h-8 rounded-lg bg-white p-1 flex items-center justify-center">
                 <img 
                   src="/vektorepc-logo.png" 
-                  alt="VektorEPC Logo" 
+                  alt="VEKTOR EPC Logo" 
                   className="w-full h-full object-contain"
                 />
               </div>
               <span className="text-lg font-bold text-white font-display">
-                Vektor<span className="text-[#4B74FF]">EPC</span>
+                VEKTOR <span className="text-[#28639A]">EPC</span>
               </span>
             </div>
             <p className="text-xs leading-relaxed text-slate-400">
-              AI-powered engineering intelligence platform converting P&ID drawings into structured engineering data, connected knowledge graphs, and EPC deliverables.
+              Intelligent engineering solutions designed to simplify P&ID workflows and support structured EPC deliverables.
             </p>
             <button
               onClick={() => onOpenDemoModal()}
-              className="inline-flex items-center text-xs font-semibold text-[#6E90FF] hover:text-white transition-colors"
+              className="inline-flex items-center text-xs font-semibold text-white hover:text-[#6E90FF] transition-colors"
             >
               <span>Request a Demo</span>
               <ArrowRight className="w-3.5 h-3.5 ml-1" />
@@ -67,11 +67,11 @@ export default function Footer({ navigate, onOpenDemoModal }) {
               Deliverables
             </h4>
             <ul className="space-y-2 text-xs">
-              {DELIVERABLES_META.map((item) => (
+              {DELIVERABLES_LIST.map((item) => (
                 <li key={item.id}>
                   <a
-                    href="/solutions"
-                    onClick={(e) => handleNavClick('/solutions', e)}
+                    href="/deliverables"
+                    onClick={(e) => handleNavClick('/deliverables', e)}
                     className="hover:text-white transition-colors"
                   >
                     {item.name}
@@ -81,25 +81,21 @@ export default function Footer({ navigate, onOpenDemoModal }) {
             </ul>
           </div>
 
-          {/* Column 4: Contact */}
+          {/* Column 4: Enquiries */}
           <div>
             <h4 className="text-xs font-semibold text-white uppercase tracking-wider mb-4">
-              Contact
+              Enquiries
             </h4>
-            <ul className="space-y-3 text-xs">
-              <li className="flex items-center space-x-2">
-                <Mail className="w-3.5 h-3.5 text-[#4B74FF] shrink-0" />
-                <span>{COMPANY_INFO.contactEmail}</span>
-              </li>
-              <li className="flex items-center space-x-2">
-                <Phone className="w-3.5 h-3.5 text-[#4B74FF] shrink-0" />
-                <span>{COMPANY_INFO.contactPhone}</span>
-              </li>
-              <li className="flex items-start space-x-2">
-                <MapPin className="w-3.5 h-3.5 text-[#4B74FF] shrink-0 mt-0.5" />
-                <span>{COMPANY_INFO.location}</span>
-              </li>
-            </ul>
+            <p className="text-xs text-slate-400 leading-relaxed mb-3">
+              Interested in our platform, tools, or engineering services?
+            </p>
+            <a
+              href="/contact"
+              onClick={(e) => handleNavClick('/contact', e)}
+              className="inline-flex items-center px-3.5 py-2 rounded bg-[#28639A] hover:bg-[#1E4F7D] text-white text-xs font-medium transition-colors"
+            >
+              Contact Us
+            </a>
           </div>
 
         </div>

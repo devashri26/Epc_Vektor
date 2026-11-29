@@ -1,8 +1,8 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { X, CheckCircle2 } from 'lucide-react';
 import { COMPANY_INFO } from '../data/companyData';
 
-export default function DemoModal({ isOpen, onClose }) {
+export default function DemoModal({ isOpen, onClose, initialSubject = '' }) {
   if (!isOpen) return null;
 
   const [formData, setFormData] = useState({
@@ -11,8 +11,17 @@ export default function DemoModal({ isOpen, onClose }) {
     businessEmail: '',
     industry: 'Oil & Gas',
     customIndustry: '',
-    message: ''
+    message: initialSubject ? `Interested in: ${initialSubject}` : ''
   });
+
+  useEffect(() => {
+    if (initialSubject) {
+      setFormData(prev => ({
+        ...prev,
+        message: `Interested in: ${initialSubject}`
+      }));
+    }
+  }, [initialSubject]);
 
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
@@ -43,7 +52,7 @@ export default function DemoModal({ isOpen, onClose }) {
     setErrorMsg('');
 
     if (!formData.name.trim() || !formData.company.trim() || !formData.businessEmail.trim()) {
-      setErrorMsg('Please fill in Name, Company, and Business Email.');
+      setErrorMsg('Please fill in Full Name, Company, and Business Email.');
       return;
     }
 
@@ -65,14 +74,15 @@ export default function DemoModal({ isOpen, onClose }) {
     <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
       <div className="bg-white border border-slate-200 rounded-2xl w-full max-w-lg shadow-2xl overflow-hidden">
         
-        <div className="bg-[#0B121C] text-white px-6 py-4 flex items-center justify-between">
+        <div className="bg-[#101B28] text-white px-6 py-4 flex items-center justify-between">
           <div>
             <h3 className="text-base font-bold font-display text-white">Request a Demo</h3>
-            <p className="text-xs text-slate-400">VektorEPC Engineering Intelligence Platform</p>
+            <p className="text-xs text-slate-400">VEKTOR EPC Engineering Solutions</p>
           </div>
           <button
             onClick={onClose}
             className="p-1 rounded text-slate-400 hover:text-white"
+            aria-label="Close modal"
           >
             <X className="w-5 h-5" />
           </button>
@@ -84,9 +94,9 @@ export default function DemoModal({ isOpen, onClose }) {
               <div className="w-12 h-12 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center mx-auto border border-emerald-200">
                 <CheckCircle2 className="w-6 h-6" />
               </div>
-              <h4 className="text-lg font-bold text-slate-900 font-display">Request Validated</h4>
+              <h4 className="text-lg font-bold text-slate-900 font-display">Request Received</h4>
               <p className="text-xs sm:text-sm text-slate-600 max-w-sm mx-auto">
-                Thank you, {formData.name}. This demo request for {formData.company} is ready (configured placeholder: {COMPANY_INFO.contactEmail}).
+                Thank you, {formData.name}. Your request for {formData.company} has been validated (destination placeholder: {COMPANY_INFO.contactEmailPlaceholder}).
               </p>
               <button
                 type="button"
@@ -94,7 +104,7 @@ export default function DemoModal({ isOpen, onClose }) {
                   setIsSubmitted(false);
                   onClose();
                 }}
-                className="px-5 py-2 rounded bg-[#0B121C] text-white text-xs font-semibold"
+                className="px-5 py-2 rounded-lg bg-[#142B45] text-white text-xs font-semibold"
               >
                 Close
               </button>
@@ -115,7 +125,7 @@ export default function DemoModal({ isOpen, onClose }) {
                   value={formData.name}
                   onChange={handleChange}
                   required
-                  className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:border-[#1E5894] focus:outline-none"
+                  className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:border-[#28639A] focus:outline-none"
                 />
               </div>
 
@@ -127,7 +137,7 @@ export default function DemoModal({ isOpen, onClose }) {
                   value={formData.company}
                   onChange={handleChange}
                   required
-                  className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:border-[#1E5894] focus:outline-none"
+                  className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:border-[#28639A] focus:outline-none"
                 />
               </div>
 
@@ -139,7 +149,7 @@ export default function DemoModal({ isOpen, onClose }) {
                   value={formData.businessEmail}
                   onChange={handleChange}
                   required
-                  className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:border-[#1E5894] focus:outline-none"
+                  className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:border-[#28639A] focus:outline-none"
                 />
               </div>
 
@@ -149,7 +159,7 @@ export default function DemoModal({ isOpen, onClose }) {
                   name="industry"
                   value={formData.industry}
                   onChange={handleChange}
-                  className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white focus:border-[#1E5894] focus:outline-none"
+                  className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white focus:border-[#28639A] focus:outline-none"
                 >
                   {industriesList.map(ind => (
                     <option key={ind} value={ind}>{ind}</option>
@@ -169,26 +179,26 @@ export default function DemoModal({ isOpen, onClose }) {
                     onChange={handleChange}
                     placeholder="Enter your industry"
                     required
-                    className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:border-[#1E5894] focus:outline-none"
+                    className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:border-[#28639A] focus:outline-none"
                   />
                 </div>
               )}
 
               <div>
-                <label className="block text-xs font-medium text-slate-700 mb-1">Notes (Optional)</label>
+                <label className="block text-xs font-medium text-slate-700 mb-1">Message (Optional)</label>
                 <textarea
                   name="message"
                   rows={2}
                   value={formData.message}
                   onChange={handleChange}
-                  className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:border-[#1E5894] focus:outline-none resize-none"
+                  className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:border-[#28639A] focus:outline-none resize-none"
                 ></textarea>
               </div>
 
               <div className="pt-2 flex justify-end">
                 <button
                   type="submit"
-                  className="px-5 py-2.5 rounded-lg bg-[#4B74FF] hover:bg-[#3A63EB] text-white font-semibold text-xs transition-colors"
+                  className="px-5 py-2.5 rounded-lg bg-[#28639A] hover:bg-[#142B45] text-white font-semibold text-xs transition-colors"
                 >
                   Submit Request
                 </button>

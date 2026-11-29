@@ -1,87 +1,47 @@
-// High-level overview of VektorEPC Platform modules
-export const PRODUCT_SECTIONS = [
+export const PLATFORM_CAPABILITIES = [
   {
-    id: 'drawing-processing',
-    title: 'P&ID Drawing Processing',
-    summary: 'Multi-scale vector and raster ingestion tailored for dense industrial engineering diagrams.',
-    description: 'The platform ingests native vector PDFs from major CAD tools alongside high-resolution scanned blueprints. It isolates drawing borders, extracts title block metadata, and prepares the drawing plane for entity recognition.',
-    keyPoints: [
-      'Direct vector path extraction with sub-pixel geometric precision',
-      'Adaptive optical character recognition (OCR) for scanned legacy blueprints',
-      'Automated title block metadata extraction',
-      'Spatial coordinate indexing across multi-sheet packages'
-    ]
+    title: 'P&ID Processing',
+    description: 'Streamline the review and organization of complex engineering drawings.',
+    icon: 'FileText'
   },
   {
-    id: 'instrument-equipment-recog',
-    title: 'Instrument and Equipment Recognition',
-    summary: 'Automated identification of mechanical equipment, valves, and instrumentation symbols.',
-    description: 'Identifies static and rotary equipment boundaries alongside discrete field-mounted and control room instrument symbols, disambiguating mechanical items from inline piping fittings.',
-    keyPoints: [
-      'Equipment contour detection and nozzle enumeration',
-      'Recognition of standard concentric and dashed instrument bubbles',
-      'Valve body and actuator classification',
-      'Packaged vendor skid boundary isolation'
-    ]
+    title: 'Instrument Identification',
+    description: 'Organize plant instrumentation tags and attributes into structured lists.',
+    icon: 'Compass'
   },
   {
-    id: 'isa-tag-interpretation',
-    title: 'ISA-5.1 Tag Interpretation',
-    summary: 'Structured interpretation of standard and project-configured instrument tag syntax.',
-    description: 'Deconstructs alphanumeric instrument identifiers into measured variables, functional modifiers, and loop sequence numbers in alignment with ISA-5.1 conventions.',
-    keyPoints: [
-      'Variable and functional modifier decomposition',
-      'Signal type classification (electric, pneumatic, fieldbus, capillary)',
-      'Mounting location identification (field, local panel, control room)',
-      'Configurable rules for client-specific numbering standards'
-    ]
+    title: 'Equipment Identification',
+    description: 'Consolidate mechanical and process equipment data across drawing sets.',
+    icon: 'Box'
   },
   {
-    id: 'process-line-identification',
-    title: 'Process Line Identification',
-    summary: 'Extraction of piping line designations, nominal sizes, and material specifications.',
-    description: 'Reads multi-segment line callouts and associates them with continuous graphical piping paths from equipment nozzles to downstream destinations.',
-    keyPoints: [
-      'Line number, size, fluid code, and piping class extraction',
-      'Specification break and pipe reducer detection',
-      'Insulation and heat tracing classification',
-      'Alignment with project Piping Material Specifications (PMS)'
-    ]
+    title: 'Pipeline Information',
+    description: 'Structure process and utility piping details for project documentation.',
+    icon: 'GitCommit'
   },
   {
-    id: 'multi-sheet-connectivity',
-    title: 'Multi-Sheet Connectivity & Flow Tracing',
-    summary: 'Automated pairing of off-page connectors across drawing packages.',
-    description: 'Scans off-page continuation symbols, matches partner drawing references, and traces upstream and downstream fluid pathways across sheet boundaries to form an unbroken plant topology.',
-    keyPoints: [
-      'Automated pairing of off-page continuation arrows',
-      'Detection of orphaned connectors and mismatched line continuations',
-      'Upstream and downstream stream tracing through manifolds and bypasses',
-      'Consistent flow direction preservation across sheets'
-    ]
+    title: 'Engineering Data Organization',
+    description: 'Transform scattered drawing information into clear, usable project formats.',
+    icon: 'Database'
   },
   {
-    id: 'knowledge-graph',
-    title: 'Engineering Knowledge Graph',
-    summary: 'Interconnected property graph modeling plant entities and relationships.',
-    description: 'Synthesizes extracted equipment, nozzles, lines, valves, and instruments into a unified semantic graph, replacing isolated spreadsheets with connected plant intelligence.',
-    keyPoints: [
-      'Unified relational graph connecting all drawing disciplines',
-      'Multi-sheet global registry with automated duplicate tag detection & flagging',
-      'Impact analysis across connected process units',
-      'Direct visual traceability back to source drawing coordinates'
-    ]
+    title: 'Multi-Sheet Drawing Support',
+    description: 'Maintain continuity across interconnected multi-sheet drawing packages.',
+    icon: 'Layers'
   },
   {
-    id: 'validation-export',
-    title: 'Automated Validation & Excel/CSV Export',
-    summary: 'Rule-based quality checks and standardized multi-schedule deliverable generation.',
-    description: 'Flags potential drafting discrepancies—such as missing continuation mates or specification mismatches—for engineer review before exporting harmonized schedules into formatted Excel and CSV workbooks.',
-    keyPoints: [
-      'Automated discrepancy checks against project rules',
-      'Side-by-side visual review for engineering sign-off',
-      'Concurrent export of 6 structured EPC Deliverables',
-      'Clean formatting compatible with plant engineering databases'
-    ]
+    title: 'Engineering Deliverable Generation',
+    description: 'Support the creation of standardized EPC schedules and lists.',
+    icon: 'FileSpreadsheet'
+  },
+  {
+    title: 'Quality Review Support',
+    description: 'Assist engineering teams in reviewing documentation consistency.',
+    icon: 'CheckCircle2'
+  },
+  {
+    title: 'Multilingual Drawing Support',
+    description: 'Generate English engineering deliverables from supported foreign-language P&IDs.',
+    icon: 'Languages'
   }
 ];

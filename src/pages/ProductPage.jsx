@@ -1,120 +1,85 @@
 import React from 'react';
-import { CheckCircle2, ArrowRight } from 'lucide-react';
-import { PRODUCT_SECTIONS } from '../data/solutionsData';
-import { WORKFLOW_STAGES } from '../data/deliverablesData';
+import { 
+  FileText, 
+  Compass, 
+  Box, 
+  GitCommit, 
+  Database, 
+  Layers, 
+  FileSpreadsheet, 
+  CheckCircle2, 
+  Languages,
+  ArrowRight
+} from 'lucide-react';
+import { PLATFORM_CAPABILITIES } from '../data/solutionsData';
 
 export default function ProductPage({ onOpenDemoModal }) {
+  const getCapIcon = (name) => {
+    switch (name) {
+      case 'FileText': return <FileText className="w-5 h-5 text-[#28639A]" />;
+      case 'Compass': return <Compass className="w-5 h-5 text-[#28639A]" />;
+      case 'Box': return <Box className="w-5 h-5 text-[#28639A]" />;
+      case 'GitCommit': return <GitCommit className="w-5 h-5 text-[#28639A]" />;
+      case 'Database': return <Database className="w-5 h-5 text-[#28639A]" />;
+      case 'Layers': return <Layers className="w-5 h-5 text-[#28639A]" />;
+      case 'FileSpreadsheet': return <FileSpreadsheet className="w-5 h-5 text-[#28639A]" />;
+      case 'CheckCircle2': return <CheckCircle2 className="w-5 h-5 text-[#28639A]" />;
+      case 'Languages': return <Languages className="w-5 h-5 text-[#28639A]" />;
+      default: return <Layers className="w-5 h-5 text-[#28639A]" />;
+    }
+  };
+
   return (
     <div className="bg-white text-slate-900">
       
       {/* Header */}
-      <section className="bg-[#0B121C] text-white pt-14 pb-16 border-b border-slate-800">
+      <section className="bg-[#101B28] text-white pt-14 pb-16 border-b border-slate-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl space-y-4">
             <span className="text-xs font-semibold uppercase tracking-wider text-[#6E90FF] block">
-              The Platform
+              Platform
             </span>
             <h1 className="text-4xl sm:text-5xl font-bold text-white font-display tracking-tight">
-              One Platform for Intelligent Engineering Automation
+              One Platform. Smarter Engineering.
             </h1>
             <p className="text-base sm:text-lg text-slate-300 leading-relaxed">
-              An integrated software suite that analyzes engineering drawings, models plant connectivity, and compiles structured EPC deliverables.
+              An integrated engineering platform designed to simplify drawing-related workflows and support the generation of structured EPC information.
             </p>
           </div>
         </div>
       </section>
 
-      {/* Platform Visual Overview */}
-      <section className="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-          <div className="lg:col-span-6 space-y-4">
-            <span className="text-xs font-semibold uppercase tracking-wider text-[#1E5894]">
-              Architecture Overview
-            </span>
-            <h2 className="text-3xl font-bold text-slate-900 font-display">
-              From Static Drawings to Connected Plant Data
-            </h2>
-            <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-              Rather than treating engineering drawings as isolated raster pages, VektorEPC analyzes vector geometry, text annotations, and symbol topology into a unified Knowledge Graph—enabling consistent generation of downstream engineering schedules.
-            </p>
-            <div className="pt-2">
-              <button
-                onClick={() => onOpenDemoModal()}
-                className="inline-flex items-center px-5 py-2.5 rounded bg-[#0B121C] hover:bg-slate-800 text-white text-xs font-semibold transition-colors"
-              >
-                <span>Request Platform Walkthrough</span>
-                <ArrowRight className="w-3.5 h-3.5 ml-2" />
-              </button>
-            </div>
-          </div>
-
-          <div className="lg:col-span-6">
-            <div className="rounded-xl overflow-hidden border border-slate-200 shadow-card bg-[#0B121C]">
-              <img 
-                src="/hero-pid-illustration.jpg" 
-                alt="VektorEPC P&ID Processing Overview" 
-                className="w-full h-auto object-cover"
-              />
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 4-Stage Workflow */}
-      <section className="py-16 bg-slate-50 border-y border-slate-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-12 space-y-2">
-            <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 font-display">
-              End-to-End Processing Workflow
-            </h2>
-            <p className="text-sm text-slate-600">
-              How engineering drawing files are systematically processed into verified deliverables.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-            {WORKFLOW_STAGES.map((stg) => (
-              <div key={stg.step} className="p-6 rounded-xl border border-slate-200 bg-white space-y-3">
-                <span className="inline-block text-xs font-mono font-semibold text-[#1E5894] bg-[#EBF3FA] px-2.5 py-0.5 rounded">
-                  Step {stg.step}
-                </span>
-                <h3 className="text-base font-bold text-slate-900 font-display">{stg.name}</h3>
-                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">{stg.description}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Core Platform Capabilities */}
+      {/* High-Level Capabilities Grid */}
       <section className="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="max-w-2xl mb-12 space-y-2">
-          <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 font-display">
-            Platform Capabilities
-          </h2>
-          <p className="text-sm text-slate-600">
-            Key functional modules engineered for P&ID analysis, connectivity modeling, and quality validation.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {PRODUCT_SECTIONS.map((sec, idx) => (
-            <div key={sec.id} className="p-7 rounded-xl border border-slate-200 bg-white space-y-4">
-              <div className="flex items-center justify-between">
-                <h3 className="text-lg font-bold text-slate-900 font-display">{sec.title}</h3>
-                <span className="text-xs font-mono text-slate-400">0{idx + 1}</span>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {PLATFORM_CAPABILITIES.map((cap, idx) => (
+            <div key={idx} className="p-7 rounded-xl border border-slate-200 bg-white space-y-3 shadow-subtle hover:border-[#28639A]/40 transition-colors">
+              <div className="w-10 h-10 rounded-lg bg-[#F4F6F8] flex items-center justify-center">
+                {getCapIcon(cap.icon)}
               </div>
-              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">{sec.description}</p>
-              <ul className="space-y-2 pt-2 border-t border-slate-100">
-                {sec.keyPoints.map((pt, pIdx) => (
-                  <li key={pIdx} className="flex items-start space-x-2 text-xs text-slate-700">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-[#1E5894] shrink-0 mt-0.5" />
-                    <span>{pt}</span>
-                  </li>
-                ))}
-              </ul>
+              <h2 className="text-lg font-bold text-[#142B45] font-display">{cap.title}</h2>
+              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">{cap.description}</p>
             </div>
           ))}
+        </div>
+
+        {/* Generic Visual Overview CTA */}
+        <div className="mt-16 p-8 rounded-2xl bg-[#F4F6F8] border border-slate-200 flex flex-col md:flex-row items-center justify-between gap-6">
+          <div className="space-y-2 max-w-2xl">
+            <h3 className="text-xl font-bold text-[#142B45] font-display">
+              See What VEKTOR EPC Can Support for Your Team
+            </h3>
+            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Schedule a live overview tailored to your engineering documentation requirements.
+            </p>
+          </div>
+          <button
+            onClick={() => onOpenDemoModal('Platform Overview Demo')}
+            className="shrink-0 inline-flex items-center px-6 py-3 rounded-lg bg-[#142B45] hover:bg-[#28639A] text-white font-semibold text-xs transition-colors"
+          >
+            <span>Request a Demo</span>
+            <ArrowRight className="w-3.5 h-3.5 ml-2" />
+          </button>
         </div>
       </section>
 
