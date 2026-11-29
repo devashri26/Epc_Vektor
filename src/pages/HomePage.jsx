@@ -1,33 +1,14 @@
 import React from 'react';
-import { 
-  ArrowRight, 
-  Cpu, 
-  FileSpreadsheet, 
-  Layers, 
-  GitFork, 
-  Sliders, 
-  ShieldCheck 
-} from 'lucide-react';
-import { COMPANY_INFO, CHALLENGES_HOME, KEY_ADVANTAGES } from '../data/companyData';
+import { ArrowRight } from 'lucide-react';
+import { COMPANY_INFO, CHALLENGES_HOME } from '../data/companyData';
 import { INDUSTRIES_DATA } from '../data/industriesData';
+import WhyVektorSection from '../components/WhyVektorSection';
 
 export default function HomePage({ navigate, onOpenDemoModal }) {
   const handleNavClick = (href, e) => {
     e.preventDefault();
     navigate(href);
     window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
-  const getAdvantageIcon = (name) => {
-    switch (name) {
-      case 'Cpu': return <Cpu className="w-5 h-5 text-[#28639A]" />;
-      case 'FileSpreadsheet': return <FileSpreadsheet className="w-5 h-5 text-[#28639A]" />;
-      case 'Layers': return <Layers className="w-5 h-5 text-[#28639A]" />;
-      case 'GitFork': return <GitFork className="w-5 h-5 text-[#28639A]" />;
-      case 'Sliders': return <Sliders className="w-5 h-5 text-[#28639A]" />;
-      case 'ShieldCheck': return <ShieldCheck className="w-5 h-5 text-[#28639A]" />;
-      default: return <Layers className="w-5 h-5 text-[#28639A]" />;
-    }
   };
 
   return (
@@ -106,8 +87,11 @@ export default function HomePage({ navigate, onOpenDemoModal }) {
         </div>
       </section>
 
+      {/* ================= WHY VEKTOR EPC? (6 USPs) ================= */}
+      <WhyVektorSection compact={true} />
+
       {/* ================= OUR APPROACH ================= */}
-      <section className="py-20 bg-[#F4F6F8] border-y border-slate-200">
+      <section className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <span className="text-xs font-semibold uppercase tracking-wider text-[#28639A] block mb-2">
             Our Approach
@@ -117,7 +101,7 @@ export default function HomePage({ navigate, onOpenDemoModal }) {
           </h2>
 
           <div className="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-5 items-center gap-4">
-            <div className="md:col-span-1 p-6 rounded-xl bg-white border border-slate-200 shadow-subtle">
+            <div className="md:col-span-1 p-6 rounded-xl bg-[#F4F6F8] border border-slate-200 shadow-subtle">
               <h3 className="text-sm font-bold text-[#142B45] font-display">Engineering Drawings</h3>
             </div>
 
@@ -133,34 +117,10 @@ export default function HomePage({ navigate, onOpenDemoModal }) {
               <ArrowRight className="w-6 h-6 rotate-90 md:rotate-0" />
             </div>
 
-            <div className="md:col-span-1 p-6 rounded-xl bg-white border border-slate-200 shadow-subtle">
+            <div className="md:col-span-1 p-6 rounded-xl bg-[#F4F6F8] border border-slate-200 shadow-subtle">
               <h3 className="text-sm font-bold text-[#142B45] font-display">Engineering Deliverables</h3>
             </div>
           </div>
-        </div>
-      </section>
-
-      {/* ================= KEY ADVANTAGES ================= */}
-      <section className="py-20 lg:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="max-w-2xl mb-12 space-y-2">
-          <span className="text-xs font-semibold uppercase tracking-wider text-[#28639A]">
-            Key Advantages
-          </span>
-          <h2 className="text-3xl font-bold text-[#142B45] font-display">
-            Built for Modern EPC Workflows
-          </h2>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {KEY_ADVANTAGES.map((adv, idx) => (
-            <div key={idx} className="p-6 rounded-xl border border-slate-200 bg-white space-y-3 shadow-subtle hover:border-[#28639A]/40 transition-colors">
-              <div className="w-10 h-10 rounded-lg bg-[#F4F6F8] flex items-center justify-center">
-                {getAdvantageIcon(adv.icon)}
-              </div>
-              <h3 className="text-base font-bold text-[#142B45] font-display">{adv.title}</h3>
-              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">{adv.description}</p>
-            </div>
-          ))}
         </div>
       </section>
 

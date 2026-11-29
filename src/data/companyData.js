@@ -42,35 +42,48 @@ export const CHALLENGES_HOME = [
   }
 ];
 
-export const KEY_ADVANTAGES = [
+export const SIX_USPS = [
   {
-    title: 'Intelligent Engineering Automation',
-    description: 'Streamline repetitive documentation tasks across P&ID workflows.',
-    icon: 'Cpu'
+    number: '01',
+    title: 'Offline AI Processing',
+    description: 'Process engineering drawings using AI without requiring an internet connection.',
+    icon: 'WifiOff',
+    highlight: false
   },
   {
-    title: 'Multiple EPC Deliverables',
-    description: 'Support structured generation of essential project schedules and lists.',
-    icon: 'FileSpreadsheet'
+    number: '02',
+    title: 'No Dedicated GPU Required',
+    description: 'Designed to work without additional dedicated GPU hardware or specialized cooling infrastructure.',
+    icon: 'Cpu',
+    highlight: false
   },
   {
-    title: 'Simplified Documentation',
-    description: 'Organize complex engineering drawing information into clear formats.',
-    icon: 'Layers'
+    number: '03',
+    title: 'All P&ID Information in One Go',
+    description: 'Get comprehensive engineering information extracted from your P&ID drawings through one integrated workflow.',
+    icon: 'Layers',
+    highlight: false
   },
   {
-    title: 'Connected Engineering Information',
-    description: 'Maintain consistent data relationships across project documentation.',
-    icon: 'GitFork'
+    number: '04',
+    title: 'Multiple Deliverables. One Go.',
+    description: 'Generate Skid Information, Line Lists, Equipment Lists and Piping Material Take-Offs together.',
+    icon: 'FileSpreadsheet',
+    highlight: false
   },
   {
-    title: 'Flexible Product and Service Options',
-    description: 'Choose self-service tools or dedicated engineering deliverable preparation.',
-    icon: 'Sliders'
+    number: '05',
+    title: 'High-Speed Extraction',
+    description: 'Accelerate engineering information extraction with a streamlined automation solution.',
+    icon: 'Zap',
+    highlight: false
   },
   {
-    title: 'Professional Engineering Support',
-    description: 'Practical workflows built around real EPC project requirements.',
-    icon: 'ShieldCheck'
+    number: '06',
+    title: 'Any Supported P&ID Language. English Deliverables.',
+    description: 'Process supported foreign-language P&IDs, including German, Spanish, Portuguese and Italian, and generate structured English engineering indexes.',
+    icon: 'Languages',
+    highlight: true,
+    badge: 'DE • ES • PT • IT → EN'
   }
 ];

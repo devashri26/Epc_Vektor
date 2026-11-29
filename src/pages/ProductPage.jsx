@@ -12,6 +12,7 @@ import {
   ArrowRight
 } from 'lucide-react';
 import { PLATFORM_CAPABILITIES } from '../data/solutionsData';
+import WhyVektorSection from '../components/WhyVektorSection';
 
 export default function ProductPage({ onOpenDemoModal }) {
   const getCapIcon = (name) => {
@@ -62,20 +63,25 @@ export default function ProductPage({ onOpenDemoModal }) {
             </div>
           ))}
         </div>
+      </section>
 
-        {/* Generic Visual Overview CTA */}
-        <div className="mt-16 p-8 rounded-2xl bg-[#F4F6F8] border border-slate-200 flex flex-col md:flex-row items-center justify-between gap-6">
+      {/* Complete 6 USPs Section */}
+      <WhyVektorSection compact={false} />
+
+      {/* Generic Visual Overview CTA */}
+      <section className="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="p-8 rounded-2xl bg-[#142B45] text-white flex flex-col md:flex-row items-center justify-between gap-6 shadow-card">
           <div className="space-y-2 max-w-2xl">
-            <h3 className="text-xl font-bold text-[#142B45] font-display">
+            <h3 className="text-xl font-bold text-white font-display">
               See What VEKTOR EPC Can Support for Your Team
             </h3>
-            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            <p className="text-xs sm:text-sm text-slate-200 leading-relaxed">
               Schedule a live overview tailored to your engineering documentation requirements.
             </p>
           </div>
           <button
             onClick={() => onOpenDemoModal('Platform Overview Demo')}
-            className="shrink-0 inline-flex items-center px-6 py-3 rounded-lg bg-[#142B45] hover:bg-[#28639A] text-white font-semibold text-xs transition-colors"
+            className="shrink-0 inline-flex items-center px-6 py-3 rounded-lg bg-[#28639A] hover:bg-[#1E4F7D] text-white font-semibold text-xs transition-colors"
           >
             <span>Request a Demo</span>
             <ArrowRight className="w-3.5 h-3.5 ml-2" />
