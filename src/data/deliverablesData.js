@@ -1,4 +1,4 @@
-// High-level overview of the 8 EPC Engineering Deliverables (Zero fake project tags)
+// High-level overview of the 6 EPC Engineering Deliverables
 export const DELIVERABLES_META = [
   {
     id: 'instrument-index',
@@ -8,7 +8,7 @@ export const DELIVERABLES_META = [
       'Instrument identifiers & loop numbers',
       'Service descriptions & process locations',
       'Instrument types & ISA-5.1 classifications',
-      'Signal types & associated control systems'
+      'Signal types & associated equipment'
     ]
   },
   {
@@ -56,28 +56,6 @@ export const DELIVERABLES_META = [
     ]
   },
   {
-    id: 'io-list',
-    name: 'DCS / PLC I/O List',
-    shortDescription: 'System allocation schedule organizing analog and discrete signals across plant control and safety architectures.',
-    keyAttributes: [
-      'DCS, SIS, PLC, and FGS allocation',
-      'AI, AO, DI, and DO signal classification',
-      'Safety interlock & trip signal grouping',
-      'Marshalling and fieldbus associations'
-    ]
-  },
-  {
-    id: 'control-loop-schedule',
-    name: 'Control Loop Schedule',
-    shortDescription: 'End-to-end control topology mapping linking primary sensors, transmitters, controllers, and final elements.',
-    keyAttributes: [
-      'Sensors & primary measuring elements',
-      'Transmitters & indicating controllers',
-      'Final control elements & actuators',
-      'Cascade and safety interlock relationships'
-    ]
-  },
-  {
     id: 'valve-schedule',
     name: 'Valve Schedule',
     shortDescription: 'Detailed valve register cataloging manual, control, shutdown, and pressure relief valves across all lines.',
@@ -94,7 +72,7 @@ export const WORKFLOW_STAGES = [
   {
     step: '01',
     name: 'Upload Drawings',
-    description: 'Upload P&IDs, PFDs, legend sheets, and project piping specifications in vector PDF or scanned formats.'
+    description: 'Upload P&IDs, legend sheets, and project piping specifications in vector PDF or scanned formats.'
   },
   {
     step: '02',
@@ -104,7 +82,7 @@ export const WORKFLOW_STAGES = [
   {
     step: '03',
     name: 'Connect Topology',
-    description: 'Link equipment, piping streams, control loops, and off-page connectors across multiple drawing sheets.'
+    description: 'Link equipment, piping streams, and off-page connectors across multiple drawing sheets.'
   },
   {
     step: '04',

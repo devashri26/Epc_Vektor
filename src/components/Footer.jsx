@@ -30,7 +30,7 @@ export default function Footer({ navigate, onOpenDemoModal }) {
               </span>
             </div>
             <p className="text-xs leading-relaxed text-slate-400">
-              AI-powered engineering intelligence platform converting P&ID and PFD drawings into structured engineering data, connected knowledge graphs, and EPC deliverables.
+              AI-powered engineering intelligence platform converting P&ID drawings into structured engineering data, connected knowledge graphs, and EPC deliverables.
             </p>
             <button
               onClick={() => onOpenDemoModal()}

@@ -17,7 +17,7 @@ export default function SolutionsPage({ onOpenDemoModal }) {
               Engineering Deliverables, Generated from Connected Data
             </h1>
             <p className="text-base sm:text-lg text-slate-300 leading-relaxed">
-              Compile eight core EPC engineering schedules from one unified drawing topology, formatted cleanly for Excel and CSV workflows.
+              Compile six core EPC engineering schedules from one unified drawing topology, formatted cleanly for Excel and CSV workflows.
             </p>
           </div>
         </div>

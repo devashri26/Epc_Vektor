@@ -1,12 +1,12 @@
-// High-level overview of VektorEPC Platform modules (Zero fake project tags)
+// High-level overview of VektorEPC Platform modules
 export const PRODUCT_SECTIONS = [
   {
     id: 'drawing-processing',
-    title: 'P&ID and PFD Drawing Processing',
+    title: 'P&ID Drawing Processing',
     summary: 'Multi-scale vector and raster ingestion tailored for dense industrial engineering diagrams.',
-    description: 'The platform ingests native vector PDFs from major CAD tools alongside high-resolution scanned blueprints. It isolates drawing borders, parses title block metadata, and prepares the drawing plane for entity recognition.',
+    description: 'The platform ingests native vector PDFs from major CAD tools alongside high-resolution scanned blueprints. It isolates drawing borders, extracts title block metadata, and prepares the drawing plane for entity recognition.',
     keyPoints: [
-      'Direct vector path parsing with sub-pixel geometric precision',
+      'Direct vector path extraction with sub-pixel geometric precision',
       'Adaptive optical character recognition (OCR) for scanned legacy blueprints',
       'Automated title block metadata extraction',
       'Spatial coordinate indexing across multi-sheet packages'
@@ -40,9 +40,9 @@ export const PRODUCT_SECTIONS = [
     id: 'process-line-identification',
     title: 'Process Line Identification',
     summary: 'Extraction of piping line designations, nominal sizes, and material specifications.',
-    description: 'Parses multi-segment line callouts and associates them with continuous graphical piping paths from equipment nozzles to downstream destinations.',
+    description: 'Reads multi-segment line callouts and associates them with continuous graphical piping paths from equipment nozzles to downstream destinations.',
     keyPoints: [
-      'Line number, size, fluid code, and piping class parsing',
+      'Line number, size, fluid code, and piping class extraction',
       'Specification break and pipe reducer detection',
       'Insulation and heat tracing classification',
       'Alignment with project Piping Material Specifications (PMS)'
@@ -58,18 +58,6 @@ export const PRODUCT_SECTIONS = [
       'Detection of orphaned connectors and mismatched line continuations',
       'Upstream and downstream stream tracing through manifolds and bypasses',
       'Consistent flow direction preservation across sheets'
-    ]
-  },
-  {
-    id: 'control-loop-identification',
-    title: 'Control Loop and Interlock Identification',
-    summary: 'Mapping of dynamic control loops, cascade circuits, and safety interlocks.',
-    description: 'Associates field sensors and transmitters with regulatory controllers, final control elements, and safety shutdown interlocks to compile structured control documentation.',
-    keyPoints: [
-      'Single-loop and cascade control topology mapping',
-      'Split-range and ratio control relationship detection',
-      'Safety Instrumented System (SIS) interlock tracing',
-      'Solenoid and limit switch association for actuated valves'
     ]
   },
   {
@@ -92,7 +80,7 @@ export const PRODUCT_SECTIONS = [
     keyPoints: [
       'Automated discrepancy checks against project rules',
       'Side-by-side visual review for engineering sign-off',
-      'Concurrent export of 8 structured EPC deliverables',
+      'Concurrent export of 6 structured EPC deliverables',
       'Clean formatting compatible with plant engineering databases'
     ]
   }

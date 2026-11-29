@@ -18,7 +18,7 @@ export default function ProductPage({ onOpenDemoModal }) {
               One Platform for Intelligent Engineering Automation
             </h1>
             <p className="text-base sm:text-lg text-slate-300 leading-relaxed">
-              An integrated software suite that parses engineering drawings, models plant connectivity, and compiles structured EPC deliverables.
+              An integrated software suite that analyzes engineering drawings, models plant connectivity, and compiles structured EPC deliverables.
             </p>
           </div>
         </div>
@@ -35,7 +35,7 @@ export default function ProductPage({ onOpenDemoModal }) {
               From Static Drawings to Connected Plant Data
             </h2>
             <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-              Rather than treating engineering drawings as isolated raster pages, VektorEPC parses vector geometry, text annotations, and symbol topology into a unified Knowledge Graph—enabling consistent generation of downstream engineering schedules.
+              Rather than treating engineering drawings as isolated raster pages, VektorEPC analyzes vector geometry, text annotations, and symbol topology into a unified Knowledge Graph—enabling consistent generation of downstream engineering schedules.
             </p>
             <div className="pt-2">
               <button

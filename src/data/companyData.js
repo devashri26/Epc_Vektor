@@ -4,7 +4,7 @@ export const COMPANY_INFO = {
   productName: 'VektorEPC Platform',
   tagline: 'AI-Powered EPC Engineering Intelligence & Automation',
   heroHeadline: 'From Engineering Drawings to Complete EPC Intelligence.',
-  heroSubheadline: 'Transform complex P&ID and PFD drawings into structured engineering data, connected knowledge graphs, and ready-to-use EPC deliverables.',
+  heroSubheadline: 'Transform complex P&ID drawings into structured engineering data, connected knowledge graphs, and ready-to-use EPC deliverables.',
   mission: 'To simplify complex engineering workflows through practical AI-powered automation and structured engineering intelligence.',
   vision: 'To make industrial engineering information more connected, intelligent, and accessible.',
   contactEmail: 'contact@vektorepc.com',
@@ -38,7 +38,7 @@ export const CORE_ADVANTAGES = [
   },
   {
     title: 'Multiple Deliverables in One Pass',
-    description: 'Compiles Instrument Indexes, Line Lists, Equipment Lists, Piping MTOs, and control schedules from connected drawing data.',
+    description: 'Compiles Instrument Indexes, Line Lists, Equipment Lists, Skid Information, Piping MTOs, and Valve Schedules from connected drawing data.',
     icon: 'FileSpreadsheet'
   },
   {
@@ -74,7 +74,7 @@ export const ENGINEERING_CHALLENGES = [
 
 export const KEY_CAPABILITIES = [
   {
-    title: 'Intelligent P&ID & PFD Processing',
+    title: 'Intelligent P&ID Processing',
     description: 'Ingests native vector CAD PDFs and scanned engineering blueprints with automated title block and border recognition.',
     icon: 'ScanLine'
   },
@@ -90,7 +90,7 @@ export const KEY_CAPABILITIES = [
   },
   {
     title: 'Engineering Knowledge Graph',
-    description: 'Connects equipment, piping, instruments, and control loops into a unified relational topology.',
+    description: 'Connects equipment, piping, instruments, and valves into a unified relational topology.',
     icon: 'Network'
   },
   {

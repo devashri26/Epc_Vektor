@@ -30,7 +30,7 @@ export default function AboutPage({ onOpenDemoModal }) {
             Who We Are
           </h2>
           <p className="text-base text-slate-700 leading-relaxed">
-            VektorEPC is a newly launched engineering technology company focused on simplifying complex EPC engineering workflows. We entered the industrial market to address a persistent bottleneck in capital projects: the manual extraction, cross-referencing, and maintenance of data from Piping & Instrumentation Diagrams (P&IDs) and Process Flow Diagrams (PFDs).
+            VektorEPC is a newly launched engineering technology company focused on simplifying complex EPC engineering workflows. We entered the industrial market to address a persistent bottleneck in capital projects: the manual extraction, cross-referencing, and maintenance of data from Piping & Instrumentation Diagrams (P&IDs).
           </p>
           <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
             By pairing visual-semantic drawing analysis with structured engineering ontologies, our platform helps teams convert static engineering drawings into connected plant intelligence and ready-to-use deliverables.

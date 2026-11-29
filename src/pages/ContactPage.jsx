@@ -33,7 +33,7 @@ export default function ContactPage() {
 
   const requirementsList = [
     'P&ID to EPC Deliverables Overview',
-    'Instrument Index & I/O List Automation',
+    'Instrument Index Automation',
     'Piping Line List & MTO Extraction',
     'Offline-Capable Deployment Discussion',
     'Product Demonstration Request'
