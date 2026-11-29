@@ -67,7 +67,7 @@ export const PRODUCT_SECTIONS = [
     description: 'Synthesizes extracted equipment, nozzles, lines, valves, and instruments into a unified semantic graph, replacing isolated spreadsheets with connected plant intelligence.',
     keyPoints: [
       'Unified relational graph connecting all drawing disciplines',
-      'Multi-sheet global registry preventing duplicate entries',
+      'Multi-sheet global registry with automated duplicate tag detection & flagging',
       'Impact analysis across connected process units',
       'Direct visual traceability back to source drawing coordinates'
     ]
@@ -80,7 +80,7 @@ export const PRODUCT_SECTIONS = [
     keyPoints: [
       'Automated discrepancy checks against project rules',
       'Side-by-side visual review for engineering sign-off',
-      'Concurrent export of 6 structured EPC deliverables',
+      'Concurrent export of 6 structured EPC Deliverables',
       'Clean formatting compatible with plant engineering databases'
     ]
   }
