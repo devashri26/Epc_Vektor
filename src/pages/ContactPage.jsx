@@ -9,6 +9,7 @@ export default function ContactPage() {
     businessEmail: '',
     phoneNumber: '',
     industry: 'Oil & Gas',
+    customIndustry: '',
     requirement: 'P&ID to EPC Deliverables Overview',
     message: ''
   });
@@ -28,7 +29,8 @@ export default function ContactPage() {
     'Water Treatment',
     'Pharmaceutical Industries',
     'EPC Engineering Consultants',
-    'Other Process Industry'
+    'Other Process Industry',
+    'Others'
   ];
 
   const requirementsList = [
@@ -41,7 +43,11 @@ export default function ContactPage() {
 
   const handleChange = (e) => {
     const { name, value } = e.target;
-    setFormData(prev => ({ ...prev, [name]: value }));
+    setFormData(prev => ({
+      ...prev,
+      [name]: value,
+      ...(name === 'industry' && value !== 'Others' ? { customIndustry: '' } : {})
+    }));
   };
 
   const handleSubmit = (e) => {
@@ -57,6 +63,17 @@ export default function ContactPage() {
       setValidationError('Please enter a valid business email address.');
       return;
     }
+
+    if (formData.industry === 'Others' && !formData.customIndustry.trim()) {
+      setValidationError('Please specify your industry.');
+      return;
+    }
+
+    const submittedPayload = {
+      ...formData,
+      industry: formData.industry === 'Others' ? formData.customIndustry.trim() : formData.industry
+    };
+    void submittedPayload;
 
     setSubmitting(true);
     setTimeout(() => {
@@ -118,6 +135,7 @@ export default function ContactPage() {
                       businessEmail: '',
                       phoneNumber: '',
                       industry: 'Oil & Gas',
+                      customIndustry: '',
                       requirement: 'P&ID to EPC Deliverables Overview',
                       message: ''
                     });
@@ -210,6 +228,23 @@ export default function ContactPage() {
                       ))}
                     </select>
                   </div>
+
+                  {formData.industry === 'Others' && (
+                    <div className="sm:col-span-2">
+                      <label className="block text-xs font-medium text-slate-700 mb-1">
+                        Please Specify Your Industry *
+                      </label>
+                      <input
+                        type="text"
+                        name="customIndustry"
+                        value={formData.customIndustry}
+                        onChange={handleChange}
+                        placeholder="Enter your industry"
+                        required
+                        className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:border-[#1E5894] focus:outline-none"
+                      />
+                    </div>
+                  )}
 
                   <div>
                     <label className="block text-xs font-medium text-slate-700 mb-1">

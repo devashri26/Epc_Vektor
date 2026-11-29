@@ -10,6 +10,7 @@ export default function DemoModal({ isOpen, onClose }) {
     company: '',
     businessEmail: '',
     industry: 'Oil & Gas',
+    customIndustry: '',
     message: ''
   });
 
@@ -24,12 +25,17 @@ export default function DemoModal({ isOpen, onClose }) {
     'Power Plants',
     'Water Treatment',
     'Pharmaceutical Industries',
-    'EPC Engineering Consultants'
+    'EPC Engineering Consultants',
+    'Others'
   ];
 
   const handleChange = (e) => {
     const { name, value } = e.target;
-    setFormData(prev => ({ ...prev, [name]: value }));
+    setFormData(prev => ({
+      ...prev,
+      [name]: value,
+      ...(name === 'industry' && value !== 'Others' ? { customIndustry: '' } : {})
+    }));
   };
 
   const handleSubmit = (e) => {
@@ -40,6 +46,17 @@ export default function DemoModal({ isOpen, onClose }) {
       setErrorMsg('Please fill in Name, Company, and Business Email.');
       return;
     }
+
+    if (formData.industry === 'Others' && !formData.customIndustry.trim()) {
+      setErrorMsg('Please specify your industry.');
+      return;
+    }
+
+    const submittedPayload = {
+      ...formData,
+      industry: formData.industry === 'Others' ? formData.customIndustry.trim() : formData.industry
+    };
+    void submittedPayload;
 
     setIsSubmitted(true);
   };
@@ -139,6 +156,23 @@ export default function DemoModal({ isOpen, onClose }) {
                   ))}
                 </select>
               </div>
+
+              {formData.industry === 'Others' && (
+                <div>
+                  <label className="block text-xs font-medium text-slate-700 mb-1">
+                    Please Specify Your Industry *
+                  </label>
+                  <input
+                    type="text"
+                    name="customIndustry"
+                    value={formData.customIndustry}
+                    onChange={handleChange}
+                    placeholder="Enter your industry"
+                    required
+                    className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:border-[#1E5894] focus:outline-none"
+                  />
+                </div>
+              )}
 
               <div>
                 <label className="block text-xs font-medium text-slate-700 mb-1">Notes (Optional)</label>
