@@ -23,6 +23,7 @@ export default function DemoModal({ isOpen, onClose, initialSubject = '' }) {
     }
   }, [initialSubject]);
 
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
 
@@ -47,7 +48,7 @@ export default function DemoModal({ isOpen, onClose, initialSubject = '' }) {
     }));
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setErrorMsg('');
 
@@ -61,13 +62,38 @@ export default function DemoModal({ isOpen, onClose, initialSubject = '' }) {
       return;
     }
 
-    const submittedPayload = {
-      ...formData,
-      industry: formData.industry === 'Others' ? formData.customIndustry.trim() : formData.industry
-    };
-    void submittedPayload;
+    const resolvedIndustry = formData.industry === 'Others' ? formData.customIndustry.trim() : formData.industry;
 
-    setIsSubmitted(true);
+    setIsSubmitting(true);
+    try {
+      const response = await fetch(`https://formsubmit.co/ajax/${COMPANY_INFO.contactEmail}`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json'
+        },
+        body: JSON.stringify({
+          _subject: `VEKTOR EPC Demo Request - ${formData.company}`,
+          _template: 'table',
+          _captcha: 'false',
+          name: formData.name.trim(),
+          company: formData.company.trim(),
+          email: formData.businessEmail.trim(),
+          industry: resolvedIndustry,
+          message: formData.message.trim() || 'Demo request submitted'
+        })
+      });
+
+      if (!response.ok) {
+        throw new Error('Submission failed');
+      }
+
+      setIsSubmitted(true);
+    } catch {
+      setErrorMsg(`Unable to send right now. Please email us directly at ${COMPANY_INFO.contactEmail}.`);
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -94,9 +120,9 @@ export default function DemoModal({ isOpen, onClose, initialSubject = '' }) {
               <div className="w-12 h-12 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center mx-auto border border-emerald-200">
                 <CheckCircle2 className="w-6 h-6" />
               </div>
-              <h4 className="text-lg font-bold text-slate-900 font-display">Request Received</h4>
+              <h4 className="text-lg font-bold text-slate-900 font-display">Request Sent</h4>
               <p className="text-xs sm:text-sm text-slate-600 max-w-sm mx-auto">
-                Thank you, {formData.name}. Your request for {formData.company} has been validated (destination placeholder: {COMPANY_INFO.contactEmailPlaceholder}).
+                Thank you, {formData.name}. Your demo request for {formData.company} has been sent to our team.
               </p>
               <button
                 type="button"
@@ -198,9 +224,10 @@ export default function DemoModal({ isOpen, onClose, initialSubject = '' }) {
               <div className="pt-2 flex justify-end">
                 <button
                   type="submit"
-                  className="px-5 py-2.5 rounded-lg bg-[#28639A] hover:bg-[#142B45] text-white font-semibold text-xs transition-colors"
+                  disabled={isSubmitting}
+                  className="px-5 py-2.5 rounded-lg bg-[#28639A] hover:bg-[#142B45] text-white font-semibold text-xs transition-colors disabled:opacity-60"
                 >
-                  Submit Request
+                  {isSubmitting ? 'Sending...' : 'Submit Request'}
                 </button>
               </div>
             </form>

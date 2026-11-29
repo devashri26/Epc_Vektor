@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Mail, Phone } from 'lucide-react';
 import { COMPANY_INFO } from '../data/companyData';
 import { DELIVERABLES_LIST } from '../data/deliverablesData';
 
@@ -81,14 +81,31 @@ export default function Footer({ navigate, onOpenDemoModal }) {
             </ul>
           </div>
 
-          {/* Column 4: Enquiries */}
+          {/* Column 4: Contact */}
           <div>
             <h4 className="text-xs font-semibold text-white uppercase tracking-wider mb-4">
-              Enquiries
+              Contact
             </h4>
-            <p className="text-xs text-slate-400 leading-relaxed mb-3">
-              Interested in our platform, tools, or engineering services?
-            </p>
+            <ul className="space-y-3 text-xs mb-4">
+              <li>
+                <a
+                  href={`mailto:${COMPANY_INFO.contactEmail}`}
+                  className="flex items-center space-x-2 hover:text-white transition-colors"
+                >
+                  <Mail className="w-3.5 h-3.5 text-[#28639A] shrink-0" />
+                  <span className="break-all">{COMPANY_INFO.contactEmail}</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href={`tel:${COMPANY_INFO.contactPhone}`}
+                  className="flex items-center space-x-2 hover:text-white transition-colors"
+                >
+                  <Phone className="w-3.5 h-3.5 text-[#28639A] shrink-0" />
+                  <span>{COMPANY_INFO.contactPhone}</span>
+                </a>
+              </li>
+            </ul>
             <a
               href="/contact"
               onClick={(e) => handleNavClick('/contact', e)}

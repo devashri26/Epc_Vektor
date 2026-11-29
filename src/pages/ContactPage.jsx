@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { CheckCircle2, AlertCircle } from 'lucide-react';
+import { CheckCircle2, Mail, Phone } from 'lucide-react';
 import { COMPANY_INFO } from '../data/companyData';
 
 export default function ContactPage() {
@@ -16,8 +16,6 @@ export default function ContactPage() {
   const [formSubmitted, setFormSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [validationError, setValidationError] = useState('');
-
-  const isFormServiceLive = false;
 
   const industriesList = [
     'Oil & Gas',
@@ -47,7 +45,7 @@ export default function ContactPage() {
     }));
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setValidationError('');
 
@@ -66,17 +64,39 @@ export default function ContactPage() {
       return;
     }
 
-    const submittedPayload = {
-      ...formData,
-      industry: formData.industry === 'Others' ? formData.customIndustry.trim() : formData.industry
-    };
-    void submittedPayload;
+    const resolvedIndustry = formData.industry === 'Others' ? formData.customIndustry.trim() : formData.industry;
 
     setSubmitting(true);
-    setTimeout(() => {
-      setSubmitting(false);
+    try {
+      const response = await fetch(`https://formsubmit.co/ajax/${COMPANY_INFO.contactEmail}`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json'
+        },
+        body: JSON.stringify({
+          _subject: `VEKTOR EPC Enquiry - ${formData.company}`,
+          _template: 'table',
+          _captcha: 'false',
+          name: formData.name.trim(),
+          company: formData.company.trim(),
+          email: formData.businessEmail.trim(),
+          industry: resolvedIndustry,
+          requirement: formData.requirement,
+          message: formData.message.trim() || 'No additional message'
+        })
+      });
+
+      if (!response.ok) {
+        throw new Error('Submission failed');
+      }
+
       setFormSubmitted(true);
-    }, 500);
+    } catch {
+      setValidationError(`Unable to send right now. Please email us directly at ${COMPANY_INFO.contactEmail}.`);
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -99,182 +119,203 @@ export default function ContactPage() {
         </div>
       </section>
 
-      {/* Form Section */}
-      <section className="py-16 max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="p-6 sm:p-10 rounded-2xl border border-slate-200 bg-white shadow-subtle">
+      {/* Form & Contact Details */}
+      <section className="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
           
-          <div className="mb-6 p-3 rounded-lg bg-[#F4F6F8] border border-slate-200 text-xs text-slate-600 flex items-start space-x-2">
-            <AlertCircle className="w-4 h-4 text-[#28639A] mt-0.5 shrink-0" />
-            <span>
-              {isFormServiceLive
-                ? 'Connected to live email dispatch.'
-                : `Form is currently in local validation mode (configurable destination placeholder: ${COMPANY_INFO.contactEmailPlaceholder}).`}
-            </span>
-          </div>
-
-          {formSubmitted ? (
-            <div className="py-10 text-center space-y-4">
-              <div className="w-12 h-12 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center mx-auto border border-emerald-200">
-                <CheckCircle2 className="w-6 h-6" />
+          {/* Form */}
+          <div className="lg:col-span-7 p-6 sm:p-10 rounded-2xl border border-slate-200 bg-white shadow-subtle">
+            {formSubmitted ? (
+              <div className="py-10 text-center space-y-4">
+                <div className="w-12 h-12 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center mx-auto border border-emerald-200">
+                  <CheckCircle2 className="w-6 h-6" />
+                </div>
+                <h2 className="text-xl font-bold text-[#142B45] font-display">Enquiry Sent</h2>
+                <p className="text-sm text-slate-600 max-w-md mx-auto">
+                  Thank you, {formData.name}. Your enquiry for {formData.company} has been sent to our team.
+                </p>
+                <button
+                  onClick={() => {
+                    setFormSubmitted(false);
+                    setFormData({
+                      name: '',
+                      company: '',
+                      businessEmail: '',
+                      industry: 'Oil & Gas',
+                      customIndustry: '',
+                      requirement: 'Platform Overview / Request a Demo',
+                      message: ''
+                    });
+                  }}
+                  className="px-4 py-2 rounded-lg border border-slate-300 text-xs font-medium text-slate-700 hover:bg-slate-50"
+                >
+                  Submit Another Enquiry
+                </button>
               </div>
-              <h2 className="text-xl font-bold text-[#142B45] font-display">Enquiry Validated</h2>
-              <p className="text-sm text-slate-600 max-w-md mx-auto">
-                Thank you, {formData.name}. Your details for {formData.company} have been validated.
-              </p>
-              <button
-                onClick={() => {
-                  setFormSubmitted(false);
-                  setFormData({
-                    name: '',
-                    company: '',
-                    businessEmail: '',
-                    industry: 'Oil & Gas',
-                    customIndustry: '',
-                    requirement: 'Platform Overview / Request a Demo',
-                    message: ''
-                  });
-                }}
-                className="px-4 py-2 rounded-lg border border-slate-300 text-xs font-medium text-slate-700 hover:bg-slate-50"
-              >
-                Submit Another Enquiry
-              </button>
-            </div>
-          ) : (
-            <form onSubmit={handleSubmit} className="space-y-4">
-              {validationError && (
-                <div className="p-3 rounded-lg bg-red-50 border border-red-200 text-red-700 text-xs">
-                  {validationError}
-                </div>
-              )}
+            ) : (
+              <form onSubmit={handleSubmit} className="space-y-4">
+                {validationError && (
+                  <div className="p-3 rounded-lg bg-red-50 border border-red-200 text-red-700 text-xs">
+                    {validationError}
+                  </div>
+                )}
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-xs font-medium text-slate-700 mb-1">
-                    Full Name <span className="text-red-500">*</span>
-                  </label>
-                  <input
-                    type="text"
-                    name="name"
-                    value={formData.name}
-                    onChange={handleChange}
-                    placeholder="Full Name"
-                    required
-                    className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:border-[#28639A] focus:outline-none"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-xs font-medium text-slate-700 mb-1">
-                    Company <span className="text-red-500">*</span>
-                  </label>
-                  <input
-                    type="text"
-                    name="company"
-                    value={formData.company}
-                    onChange={handleChange}
-                    placeholder="Company Name"
-                    required
-                    className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:border-[#28639A] focus:outline-none"
-                  />
-                </div>
-
-                <div className="sm:col-span-2">
-                  <label className="block text-xs font-medium text-slate-700 mb-1">
-                    Business Email <span className="text-red-500">*</span>
-                  </label>
-                  <input
-                    type="email"
-                    name="businessEmail"
-                    value={formData.businessEmail}
-                    onChange={handleChange}
-                    placeholder="name@company.com"
-                    required
-                    className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:border-[#28639A] focus:outline-none"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-xs font-medium text-slate-700 mb-1">
-                    Industry
-                  </label>
-                  <select
-                    name="industry"
-                    value={formData.industry}
-                    onChange={handleChange}
-                    className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white focus:border-[#28639A] focus:outline-none"
-                  >
-                    {industriesList.map(ind => (
-                      <option key={ind} value={ind}>{ind}</option>
-                    ))}
-                  </select>
-                </div>
-
-                <div>
-                  <label className="block text-xs font-medium text-slate-700 mb-1">
-                    Requirement
-                  </label>
-                  <select
-                    name="requirement"
-                    value={formData.requirement}
-                    onChange={handleChange}
-                    className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white focus:border-[#28639A] focus:outline-none"
-                  >
-                    {requirementsList.map(req => (
-                      <option key={req} value={req}>{req}</option>
-                    ))}
-                  </select>
-                </div>
-
-                {formData.industry === 'Others' && (
-                  <div className="sm:col-span-2">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
                     <label className="block text-xs font-medium text-slate-700 mb-1">
-                      Please Specify Your Industry *
+                      Full Name <span className="text-red-500">*</span>
                     </label>
                     <input
                       type="text"
-                      name="customIndustry"
-                      value={formData.customIndustry}
+                      name="name"
+                      value={formData.name}
                       onChange={handleChange}
-                      placeholder="Enter your industry"
+                      placeholder="Full Name"
                       required
                       className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:border-[#28639A] focus:outline-none"
                     />
                   </div>
-                )}
-              </div>
 
-              <div>
-                <label className="block text-xs font-medium text-slate-700 mb-1">
-                  Message
-                </label>
-                <textarea
-                  name="message"
-                  rows={4}
-                  value={formData.message}
-                  onChange={handleChange}
-                  placeholder="Share your engineering documentation requirements..."
-                  className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:border-[#28639A] focus:outline-none resize-none"
-                ></textarea>
-              </div>
+                  <div>
+                    <label className="block text-xs font-medium text-slate-700 mb-1">
+                      Company <span className="text-red-500">*</span>
+                    </label>
+                    <input
+                      type="text"
+                      name="company"
+                      value={formData.company}
+                      onChange={handleChange}
+                      placeholder="Company Name"
+                      required
+                      className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:border-[#28639A] focus:outline-none"
+                    />
+                  </div>
 
-              <div className="pt-2 flex flex-wrap gap-3">
-                <button
-                  type="submit"
-                  disabled={submitting}
-                  className="px-6 py-2.5 rounded-lg bg-[#142B45] hover:bg-[#28639A] text-white font-semibold text-sm transition-colors"
+                  <div className="sm:col-span-2">
+                    <label className="block text-xs font-medium text-slate-700 mb-1">
+                      Business Email <span className="text-red-500">*</span>
+                    </label>
+                    <input
+                      type="email"
+                      name="businessEmail"
+                      value={formData.businessEmail}
+                      onChange={handleChange}
+                      placeholder="name@company.com"
+                      required
+                      className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:border-[#28639A] focus:outline-none"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-medium text-slate-700 mb-1">
+                      Industry
+                    </label>
+                    <select
+                      name="industry"
+                      value={formData.industry}
+                      onChange={handleChange}
+                      className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white focus:border-[#28639A] focus:outline-none"
+                    >
+                      {industriesList.map(ind => (
+                        <option key={ind} value={ind}>{ind}</option>
+                      ))}
+                    </select>
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-medium text-slate-700 mb-1">
+                      Requirement
+                    </label>
+                    <select
+                      name="requirement"
+                      value={formData.requirement}
+                      onChange={handleChange}
+                      className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white focus:border-[#28639A] focus:outline-none"
+                    >
+                      {requirementsList.map(req => (
+                        <option key={req} value={req}>{req}</option>
+                      ))}
+                    </select>
+                  </div>
+
+                  {formData.industry === 'Others' && (
+                    <div className="sm:col-span-2">
+                      <label className="block text-xs font-medium text-slate-700 mb-1">
+                        Please Specify Your Industry *
+                      </label>
+                      <input
+                        type="text"
+                        name="customIndustry"
+                        value={formData.customIndustry}
+                        onChange={handleChange}
+                        placeholder="Enter your industry"
+                        required
+                        className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:border-[#28639A] focus:outline-none"
+                      />
+                    </div>
+                  )}
+                </div>
+
+                <div>
+                  <label className="block text-xs font-medium text-slate-700 mb-1">
+                    Message
+                  </label>
+                  <textarea
+                    name="message"
+                    rows={4}
+                    value={formData.message}
+                    onChange={handleChange}
+                    placeholder="Share your engineering documentation requirements..."
+                    className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:border-[#28639A] focus:outline-none resize-none"
+                  ></textarea>
+                </div>
+
+                <div className="pt-2 flex flex-wrap gap-3">
+                  <button
+                    type="submit"
+                    disabled={submitting}
+                    className="px-6 py-2.5 rounded-lg bg-[#142B45] hover:bg-[#28639A] text-white font-semibold text-sm transition-colors disabled:opacity-60"
+                  >
+                    {submitting ? 'Sending...' : 'Request a Demo'}
+                  </button>
+                  <button
+                    type="submit"
+                    disabled={submitting}
+                    className="px-6 py-2.5 rounded-lg border border-slate-300 hover:bg-slate-50 text-[#142B45] font-semibold text-sm transition-colors disabled:opacity-60"
+                  >
+                    {submitting ? 'Sending...' : 'Submit Enquiry'}
+                  </button>
+                </div>
+              </form>
+            )}
+          </div>
+
+          {/* Direct Contact Details */}
+          <div className="lg:col-span-5">
+            <div className="p-7 rounded-2xl bg-[#101B28] text-white space-y-5 shadow-card">
+              <h2 className="text-lg font-bold font-display text-white">Contact Details</h2>
+              <div className="space-y-4 text-sm text-slate-300">
+                <a
+                  href={`mailto:${COMPANY_INFO.contactEmail}`}
+                  className="flex items-center space-x-3 hover:text-white transition-colors"
                 >
-                  {submitting ? 'Validating...' : 'Request a Demo'}
-                </button>
-                <button
-                  type="submit"
-                  disabled={submitting}
-                  className="px-6 py-2.5 rounded-lg border border-slate-300 hover:bg-slate-50 text-[#142B45] font-semibold text-sm transition-colors"
+                  <Mail className="w-4 h-4 text-[#6E90FF] shrink-0" />
+                  <span className="break-all">{COMPANY_INFO.contactEmail}</span>
+                </a>
+                <a
+                  href={`tel:${COMPANY_INFO.contactPhone}`}
+                  className="flex items-center space-x-3 hover:text-white transition-colors"
                 >
-                  Submit Enquiry
-                </button>
+                  <Phone className="w-4 h-4 text-[#6E90FF] shrink-0" />
+                  <span>{COMPANY_INFO.contactPhone}</span>
+                </a>
               </div>
-            </form>
-          )}
+              <p className="text-xs text-slate-400 pt-4 border-t border-slate-800 leading-relaxed">
+                Reach out directly by email or phone, or submit the form to send your enquiry directly to our inbox.
+              </p>
+            </div>
+          </div>
+
         </div>
       </section>
 
