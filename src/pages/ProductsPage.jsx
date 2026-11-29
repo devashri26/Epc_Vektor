@@ -74,7 +74,7 @@ export default function ProductsPage({ onOpenDemoModal }) {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {TOOLS_OFFERING.map((tool) => (
             <div key={tool.id} className="p-6 rounded-xl border border-slate-200 bg-white flex flex-col justify-between space-y-5 shadow-subtle hover:border-[#28639A]/50 transition-colors">
               <div className="space-y-3">
@@ -119,7 +119,7 @@ export default function ProductsPage({ onOpenDemoModal }) {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {SERVICES_OFFERING.map((service) => (
               <div key={service.id} className="p-6 rounded-xl border border-slate-200 bg-white flex flex-col justify-between space-y-5 shadow-subtle hover:border-[#28639A]/50 transition-colors">
                 <div className="space-y-2">

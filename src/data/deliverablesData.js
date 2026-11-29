@@ -28,24 +28,6 @@ export const DELIVERABLES_LIST = [
     name: 'Piping Material Take-Off',
     description: 'Structured summary of piping components and quantities.',
     icon: 'Wrench'
-  },
-  {
-    id: 'io-list',
-    name: 'DCS / PLC I/O List',
-    description: 'Organized input and output signal allocations for control systems.',
-    icon: 'Cpu'
-  },
-  {
-    id: 'control-loop-schedule',
-    name: 'Control Loop Schedule',
-    description: 'Structured mapping of connected control loop relationships.',
-    icon: 'Activity'
-  },
-  {
-    id: 'valve-schedule',
-    name: 'Valve Schedule',
-    description: 'Comprehensive register of plant valves and classifications.',
-    icon: 'Sliders'
   }
 ];
 
@@ -84,27 +66,6 @@ export const TOOLS_OFFERING = [
     description: 'Produce structured piping material take-off summaries.',
     deliverable: 'Piping Material Take-Off',
     icon: 'Wrench'
-  },
-  {
-    id: 'io-list-tool',
-    name: 'DCS / PLC I/O List Generator',
-    description: 'Organize control system I/O signal lists efficiently.',
-    deliverable: 'DCS / PLC I/O List',
-    icon: 'Cpu'
-  },
-  {
-    id: 'control-loop-tool',
-    name: 'Control Loop Schedule Generator',
-    description: 'Build structured control loop schedules from drawing data.',
-    deliverable: 'Control Loop Schedule',
-    icon: 'Activity'
-  },
-  {
-    id: 'valve-schedule-tool',
-    name: 'Valve Schedule Generator',
-    description: 'Generate standardized valve schedules for EPC documentation.',
-    deliverable: 'Valve Schedule',
-    icon: 'Sliders'
   }
 ];
 
@@ -133,20 +94,5 @@ export const SERVICES_OFFERING = [
     id: 'piping-mto-service',
     name: 'Piping MTO Preparation',
     description: 'Accurate piping material take-off preparation from drawings.'
-  },
-  {
-    id: 'io-list-service',
-    name: 'DCS / PLC I/O List Preparation',
-    description: 'Prepared control system I/O allocation schedules.'
-  },
-  {
-    id: 'control-loop-service',
-    name: 'Control Loop Schedule Preparation',
-    description: 'Structured control loop schedules prepared for engineering review.'
-  },
-  {
-    id: 'valve-schedule-service',
-    name: 'Valve Schedule Preparation',
-    description: 'Comprehensive valve schedule preparation aligned with project needs.'
   }
 ];

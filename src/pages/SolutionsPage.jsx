@@ -1,12 +1,12 @@
 import React from 'react';
-import { 
-  Compass, 
-  GitCommit, 
-  Box, 
-  Layers, 
-  Wrench, 
-  Cpu, 
-  Activity, 
+import {
+  Compass,
+  GitCommit,
+  Box,
+  Layers,
+  Wrench,
+  Cpu,
+  Activity,
   Sliders,
   ArrowRight
 } from 'lucide-react';
@@ -29,7 +29,7 @@ export default function SolutionsPage({ onOpenDemoModal }) {
 
   return (
     <div className="bg-white text-slate-900">
-      
+
       {/* Header */}
       <section className="bg-[#101B28] text-white pt-14 pb-16 border-b border-slate-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -49,7 +49,7 @@ export default function SolutionsPage({ onOpenDemoModal }) {
 
       {/* Clean Grid of 8 Deliverables */}
       <section className="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {DELIVERABLES_LIST.map((item) => (
             <div key={item.id} className="p-6 rounded-xl border border-slate-200 bg-white flex flex-col justify-between space-y-5 shadow-subtle hover:border-[#28639A]/50 transition-colors">
               <div className="space-y-3">
