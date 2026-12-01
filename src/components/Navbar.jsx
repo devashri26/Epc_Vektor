@@ -22,11 +22,11 @@ export default function Navbar({ currentPath, navigate, onOpenDemoModal }) {
   return (
     <header className={`sticky top-0 z-40 transition-all duration-200 bg-white ${
       isScrolled 
-        ? 'border-b border-slate-200 shadow-subtle py-1.5' 
-        : 'border-b border-slate-200 py-2'
+        ? 'border-b border-slate-200 shadow-subtle py-2' 
+        : 'border-b border-slate-200 py-2.5'
     }`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between lg:justify-start lg:gap-10">
           
           {/* Brand Logo */}
           <a 
@@ -37,7 +37,8 @@ export default function Navbar({ currentPath, navigate, onOpenDemoModal }) {
             <img 
               src="/kshipr-logo.jpg" 
               alt="Kshipr EPC Logo" 
-              className="h-16 sm:h-20 w-auto object-contain"
+              className="h-11 sm:h-13 w-auto object-contain"
+              style={{ height: '50px' }}
             />
           </a>
 
@@ -63,7 +64,7 @@ export default function Navbar({ currentPath, navigate, onOpenDemoModal }) {
           </nav>
 
           {/* Right CTA Button */}
-          <div className="hidden lg:flex items-center">
+          <div className="hidden lg:flex items-center lg:ml-auto">
             <button
               onClick={() => onOpenDemoModal()}
               className="inline-flex items-center px-4 py-2 rounded-lg bg-[#142B45] hover:bg-[#28639A] text-white text-xs font-semibold tracking-wide transition-colors shadow-sm"
