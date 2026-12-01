@@ -60,12 +60,9 @@ export default function ProductsPage({ onOpenDemoModal }) {
         </div>
       </section>
 
-      {/* OPTION 1: TOOLS FOR SPECIFIC NEEDS */}
-      <section className="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      {/* TOOLS FOR SPECIFIC NEEDS */}
+      <section id="tools" className="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 scroll-mt-20">
         <div className="max-w-2xl mb-10 space-y-2">
-          <span className="text-xs font-semibold uppercase tracking-wider text-[#28639A]">
-            Option 1
-          </span>
           <h2 className="text-2xl sm:text-3xl font-bold text-[#142B45] font-display">
             Tools for Specific Needs
           </h2>
@@ -104,13 +101,10 @@ export default function ProductsPage({ onOpenDemoModal }) {
         </div>
       </section>
 
-      {/* OPTION 2: ENGINEERING SERVICES */}
-      <section className="py-16 bg-[#F4F6F8] border-y border-slate-200">
+      {/* ENGINEERING SERVICES */}
+      <section id="services" className="py-16 bg-[#F4F6F8] border-y border-slate-200 scroll-mt-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl mb-10 space-y-2">
-            <span className="text-xs font-semibold uppercase tracking-wider text-[#28639A]">
-              Option 2
-            </span>
             <h2 className="text-2xl sm:text-3xl font-bold text-[#142B45] font-display">
               Engineering Services
             </h2>
