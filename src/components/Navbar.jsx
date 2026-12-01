@@ -25,42 +25,40 @@ export default function Navbar({ currentPath, navigate, onOpenDemoModal }) {
       : 'border-b border-slate-200 py-2.5'
       }`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between gap-6">
           
-          <div className="flex items-center space-x-6 lg:space-x-8">
-            {/* Brand Logo */}
-            <a
-              href="/"
-              onClick={(e) => handleNavClick('/', e)}
-              className="flex items-center group focus:outline-none shrink-0"
-            >
-              <img
-                src="/kshipr-logo.png"
-                alt="Kshipr EPC Logo"
-                className="h-11 sm:h-12 w-auto object-contain"
-              />
-            </a>
+          {/* Brand Logo */}
+          <a
+            href="/"
+            onClick={(e) => handleNavClick('/', e)}
+            className="flex items-center group focus:outline-none shrink-0"
+          >
+            <img
+              src="/kshipr-logo.png"
+              alt="Kshipr EPC Logo"
+              className="h-11 sm:h-12 w-auto object-contain"
+            />
+          </a>
 
-            {/* Desktop 7-Item Navigation */}
-            <nav className="hidden lg:flex items-center space-x-1">
-              {COMPANY_INFO.navLinks.map((link) => {
-                const isActive = currentPath === link.href;
-                return (
-                  <a
-                    key={link.name}
-                    href={link.href}
-                    onClick={(e) => handleNavClick(link.href, e)}
-                    className={`px-3 py-1.5 text-sm transition-colors ${isActive
-                      ? 'text-[#2B62F6] font-semibold border-b-2 border-[#2B62F6]'
-                      : 'text-slate-600 hover:text-[#0B1E54]'
-                      }`}
-                  >
-                    {link.name}
-                  </a>
-                );
-              })}
-            </nav>
-          </div>
+          {/* Desktop 7-Item Navigation (Centered) */}
+          <nav className="hidden lg:flex items-center justify-center flex-1 space-x-3 xl:space-x-6">
+            {COMPANY_INFO.navLinks.map((link) => {
+              const isActive = currentPath === link.href;
+              return (
+                <a
+                  key={link.name}
+                  href={link.href}
+                  onClick={(e) => handleNavClick(link.href, e)}
+                  className={`px-2.5 py-1.5 text-sm transition-colors whitespace-nowrap ${isActive
+                    ? 'text-[#2B62F6] font-semibold border-b-2 border-[#2B62F6]'
+                    : 'text-slate-600 hover:text-[#0B1E54]'
+                    }`}
+                >
+                  {link.name}
+                </a>
+              );
+            })}
+          </nav>
 
           {/* Right CTA Button */}
           <div className="hidden lg:flex items-center">
