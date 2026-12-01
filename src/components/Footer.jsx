@@ -14,13 +14,13 @@ export default function Footer({ navigate, onOpenDemoModal }) {
     <footer className="bg-[#101B28] text-slate-400 border-t border-slate-800">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
-          
+
           {/* Column 1: Brand Overview */}
           <div className="space-y-4">
             <div className="inline-flex items-center bg-white rounded-lg px-3 py-1.5">
-              <img 
-                src="/kshipr-logo.jpg" 
-                alt="Kshipr EPC Logo" 
+              <img
+                src="/kshipr-logo.png"
+                alt="Kshipr EPC Logo"
                 className="h-11 sm:h-12 w-auto object-contain"
               />
             </div>

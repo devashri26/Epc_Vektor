@@ -27,16 +27,16 @@ export default function Navbar({ currentPath, navigate, onOpenDemoModal }) {
     }`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between">
-          
+
           {/* Brand Logo */}
-          <a 
-            href="/" 
+          <a
+            href="/"
             onClick={(e) => handleNavClick('/', e)}
             className="flex items-center group focus:outline-none shrink-0"
           >
-            <img 
-              src="/kshipr-logo.jpg" 
-              alt="Kshipr EPC Logo" 
+            <img
+              src="/kshipr-logo.png"
+              alt="Kshipr EPC Logo"
               className="h-11 sm:h-12 w-auto object-contain"
             />
           </a>
@@ -50,11 +50,10 @@ export default function Navbar({ currentPath, navigate, onOpenDemoModal }) {
                   key={link.name}
                   href={link.href}
                   onClick={(e) => handleNavClick(link.href, e)}
-                  className={`px-3 py-1.5 text-sm transition-colors ${
-                    isActive 
-                      ? 'text-[#28639A] font-semibold border-b-2 border-[#28639A]' 
-                      : 'text-slate-600 hover:text-[#142B45]'
-                  }`}
+                  className={`px-3 py-1.5 text-sm transition-colors ${isActive
+                    ? 'text-[#2B62F6] font-semibold border-b-2 border-[#2B62F6]'
+                    : 'text-slate-600 hover:text-[#0B1E54]'
+                    }`}
                 >
                   {link.name}
                 </a>
@@ -66,7 +65,7 @@ export default function Navbar({ currentPath, navigate, onOpenDemoModal }) {
           <div className="hidden lg:flex items-center">
             <button
               onClick={() => onOpenDemoModal()}
-              className="inline-flex items-center px-4 py-2 rounded-lg bg-[#142B45] hover:bg-[#28639A] text-white text-xs font-semibold tracking-wide transition-colors shadow-sm"
+              className="inline-flex items-center px-4 py-2 rounded-lg bg-[#0B1E54] hover:bg-[#2B62F6] text-white text-xs font-semibold tracking-wide transition-colors shadow-sm"
             >
               Request a Demo
             </button>
@@ -96,9 +95,8 @@ export default function Navbar({ currentPath, navigate, onOpenDemoModal }) {
                 key={link.name}
                 href={link.href}
                 onClick={(e) => handleNavClick(link.href, e)}
-                className={`block px-3 py-2.5 rounded text-sm ${
-                  isActive ? 'text-[#28639A] font-semibold bg-[#F4F6F8]' : 'text-slate-700 hover:text-[#142B45]'
-                }`}
+                className={`block px-3 py-2.5 rounded text-sm ${isActive ? 'text-[#28639A] font-semibold bg-[#F4F6F8]' : 'text-slate-700 hover:text-[#142B45]'
+                  }`}
               >
                 {link.name}
               </a>

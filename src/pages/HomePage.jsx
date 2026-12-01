@@ -15,8 +15,10 @@ export default function HomePage({ navigate, onOpenDemoModal }) {
     <div className="bg-white text-slate-900">
       
       {/* ================= HERO SECTION ================= */}
-      <section className="bg-[#101B28] text-white pt-16 pb-20 lg:pt-24 lg:pb-28 border-b border-slate-800">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="relative bg-gradient-to-b from-[#0A1628] via-[#0E1E36] to-[#101B28] text-white pt-16 pb-20 lg:pt-24 lg:pb-28 border-b border-slate-800 overflow-hidden">
+        <div className="absolute inset-0 bg-grid-blueprint-dark opacity-30 pointer-events-none"></div>
+        <div className="absolute -top-24 right-0 w-96 h-96 bg-[#2B62F6]/15 rounded-full blur-3xl pointer-events-none"></div>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             
             <div className="lg:col-span-6 space-y-6">
@@ -36,7 +38,7 @@ export default function HomePage({ navigate, onOpenDemoModal }) {
                 <a
                   href="/platform"
                   onClick={(e) => handleNavClick('/platform', e)}
-                  className="inline-flex items-center px-6 py-3 rounded-lg bg-[#28639A] hover:bg-[#1E4F7D] text-white font-semibold text-sm transition-colors shadow-sm"
+                  className="inline-flex items-center px-6 py-3 rounded-lg bg-[#2B62F6] hover:bg-[#1E4FD6] text-white font-semibold text-sm transition-colors shadow-sm"
                 >
                   <span>Explore Platform</span>
                   <ArrowRight className="w-4 h-4 ml-2" />
