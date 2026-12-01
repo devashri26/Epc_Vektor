@@ -67,20 +67,13 @@ export const SIX_USPS = [
   },
   {
     number: '04',
-    title: 'Multiple Deliverables. One Go.',
-    description: 'Generate Skid Information, Line Lists, Equipment Lists and Piping Material Take-Offs together.',
-    icon: 'FileSpreadsheet',
-    highlight: false
-  },
-  {
-    number: '05',
     title: 'High-Speed Extraction',
     description: 'Accelerate engineering information extraction with a streamlined automation solution.',
     icon: 'Zap',
     highlight: false
   },
   {
-    number: '06',
+    number: '05',
     title: 'Any Supported P&ID Language. English Deliverables.',
     description: 'Process supported foreign-language P&IDs, including German, Spanish, Portuguese and Italian, and generate structured English engineering indexes.',
     icon: 'Languages',
