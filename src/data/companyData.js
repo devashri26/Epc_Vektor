@@ -75,7 +75,7 @@ export const SIX_USPS = [
   {
     number: '05',
     title: 'Any Supported P&ID Language. English Deliverables.',
-    description: 'Process supported foreign-language P&IDs, including German, Spanish, Portuguese and Italian, and generate structured English engineering indexes.',
+    description: 'Process supported foreign-language P&IDs, including German, Spanish, Portuguese and Italian, and generate structured English Engineering Deliverables.',
     icon: 'Languages',
     highlight: true,
     badge: 'DE • ES • PT • IT → EN'
