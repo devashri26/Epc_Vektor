@@ -32,16 +32,13 @@ export default function Navbar({ currentPath, navigate, onOpenDemoModal }) {
           <a 
             href="/" 
             onClick={(e) => handleNavClick('/', e)}
-            className="flex items-center space-x-2.5 group focus:outline-none"
+            className="flex items-center group focus:outline-none"
           >
             <img 
-              src="/vektorepc-logo.png" 
+              src="/kshipr-logo.jpg" 
               alt="Kshipr EPC Logo" 
-              className="w-8 h-8 object-contain"
+              className="h-11 sm:h-12 w-auto object-contain"
             />
-            <span className="text-xl font-bold tracking-tight text-[#142B45] font-display">
-              क्षिप्र <span className="text-[#28639A]">EPC</span>
-            </span>
           </a>
 
           {/* Desktop 7-Item Navigation */}

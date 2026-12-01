@@ -17,17 +17,12 @@ export default function Footer({ navigate, onOpenDemoModal }) {
           
           {/* Column 1: Brand Overview */}
           <div className="space-y-4">
-            <div className="flex items-center space-x-2.5">
-              <div className="w-8 h-8 rounded-lg bg-white p-1 flex items-center justify-center">
-                <img 
-                  src="/vektorepc-logo.png" 
-                  alt="Kshipr EPC Logo" 
-                  className="w-full h-full object-contain"
-                />
-              </div>
-              <span className="text-lg font-bold text-white font-display">
-                Kshipr <span className="text-[#28639A]">EPC</span>
-              </span>
+            <div className="inline-flex items-center bg-white rounded-lg px-3 py-1.5">
+              <img 
+                src="/kshipr-logo.jpg" 
+                alt="Kshipr EPC Logo" 
+                className="h-9 w-auto object-contain"
+              />
             </div>
             <p className="text-xs leading-relaxed text-slate-400">
               Intelligent engineering solutions designed to simplify P&ID workflows and support structured EPC deliverables.
