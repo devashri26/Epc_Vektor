@@ -6,28 +6,34 @@ export const DELIVERABLES_LIST = [
     icon: 'Compass'
   },
   {
+    id: 'io-list',
+    name: 'I/O List',
+    description: 'Organized input and output signal allocations for control systems.',
+    icon: 'Cpu'
+  },
+  {
     id: 'line-list',
     name: 'Line List',
     description: 'Organized schedule of process and utility piping lines.',
     icon: 'GitCommit'
   },
   {
-    id: 'equipment-list',
-    name: 'Equipment List',
-    description: 'Consolidated directory of mechanical and process equipment.',
-    icon: 'Box'
-  },
-  {
-    id: 'skid-information',
-    name: 'Skid Information',
-    description: 'Clear organization of packaged skids and associated items.',
+    id: 'piping-mto-summary',
+    name: 'Piping MTO Summary',
+    description: 'Consolidated summary of piping material quantities across drawing sets.',
     icon: 'Layers'
   },
   {
-    id: 'piping-mto',
-    name: 'Piping Material Take-Off',
-    description: 'Structured summary of piping components and quantities.',
+    id: 'piping-mto-items',
+    name: 'Piping MTO Items',
+    description: 'Itemized breakdown of piping components, valves, and fittings.',
     icon: 'Wrench'
+  },
+  {
+    id: 'equipment-schedule',
+    name: 'Equipment Schedule',
+    description: 'Comprehensive directory of mechanical and process equipment.',
+    icon: 'Box'
   }
 ];
 
@@ -40,6 +46,13 @@ export const TOOLS_OFFERING = [
     icon: 'Compass'
   },
   {
+    id: 'io-list-tool',
+    name: 'I/O List Generator',
+    description: 'Organize control system I/O signal lists efficiently.',
+    deliverable: 'I/O List',
+    icon: 'Cpu'
+  },
+  {
     id: 'line-list-tool',
     name: 'Line List Generator',
     description: 'Create organized piping line lists for process and utility systems.',
@@ -47,25 +60,25 @@ export const TOOLS_OFFERING = [
     icon: 'GitCommit'
   },
   {
-    id: 'equipment-list-tool',
-    name: 'Equipment List Generator',
-    description: 'Compile consolidated equipment schedules across project sheets.',
-    deliverable: 'Equipment List',
-    icon: 'Box'
-  },
-  {
-    id: 'skid-info-tool',
-    name: 'Skid Information Generator',
-    description: 'Organize packaged skid equipment and boundary information.',
-    deliverable: 'Skid Information',
+    id: 'piping-mto-summary-tool',
+    name: 'Piping MTO Summary Generator',
+    description: 'Generate consolidated piping material take-off summaries.',
+    deliverable: 'Piping MTO Summary',
     icon: 'Layers'
   },
   {
-    id: 'piping-mto-tool',
-    name: 'Piping MTO Generator',
-    description: 'Produce structured piping material take-off summaries.',
-    deliverable: 'Piping Material Take-Off',
+    id: 'piping-mto-items-tool',
+    name: 'Piping MTO Items Generator',
+    description: 'Produce itemized piping component take-offs from P&ID drawings.',
+    deliverable: 'Piping MTO Items',
     icon: 'Wrench'
+  },
+  {
+    id: 'equipment-schedule-tool',
+    name: 'Equipment Schedule Generator',
+    description: 'Compile consolidated equipment schedules across project sheets.',
+    deliverable: 'Equipment Schedule',
+    icon: 'Box'
   }
 ];
 
@@ -76,23 +89,28 @@ export const SERVICES_OFFERING = [
     description: 'Dedicated preparation of structured instrument index deliverables.'
   },
   {
+    id: 'io-list-service',
+    name: 'I/O List Preparation',
+    description: 'Prepared control system I/O allocation schedules.'
+  },
+  {
     id: 'line-list-service',
     name: 'Line List Preparation',
     description: 'Organized piping line list documentation prepared for your project.'
   },
   {
-    id: 'equipment-list-service',
-    name: 'Equipment List Preparation',
+    id: 'piping-mto-summary-service',
+    name: 'Piping MTO Summary Preparation',
+    description: 'Consolidated piping material take-off summaries prepared from drawings.'
+  },
+  {
+    id: 'piping-mto-items-service',
+    name: 'Piping MTO Items Preparation',
+    description: 'Detailed itemized piping material take-off preparation.'
+  },
+  {
+    id: 'equipment-schedule-service',
+    name: 'Equipment Schedule Preparation',
     description: 'Consolidated mechanical and process equipment schedules.'
-  },
-  {
-    id: 'skid-info-service',
-    name: 'Skid Information Preparation',
-    description: 'Structured documentation for packaged skids and interfaces.'
-  },
-  {
-    id: 'piping-mto-service',
-    name: 'Piping MTO Preparation',
-    description: 'Accurate piping material take-off preparation from drawings.'
   }
 ];
