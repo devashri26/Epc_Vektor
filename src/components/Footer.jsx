@@ -17,11 +17,11 @@ export default function Footer({ navigate, onOpenDemoModal }) {
           
           {/* Column 1: Brand Overview */}
           <div className="space-y-4">
-            <div className="inline-flex items-center bg-white rounded-lg px-3 py-1.5">
+            <div className="inline-flex items-center bg-white rounded-lg px-3.5 py-2">
               <img 
                 src="/kshipr-logo.jpg" 
                 alt="Kshipr EPC Logo" 
-                className="h-9 w-auto object-contain"
+                className="h-14 sm:h-16 w-auto object-contain"
               />
             </div>
             <p className="text-xs leading-relaxed text-slate-400">

@@ -22,8 +22,8 @@ export default function Navbar({ currentPath, navigate, onOpenDemoModal }) {
   return (
     <header className={`sticky top-0 z-40 transition-all duration-200 bg-white ${
       isScrolled 
-        ? 'border-b border-slate-200 shadow-subtle py-2.5' 
-        : 'border-b border-slate-200 py-3.5'
+        ? 'border-b border-slate-200 shadow-subtle py-1.5' 
+        : 'border-b border-slate-200 py-2'
     }`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between">
@@ -32,12 +32,12 @@ export default function Navbar({ currentPath, navigate, onOpenDemoModal }) {
           <a 
             href="/" 
             onClick={(e) => handleNavClick('/', e)}
-            className="flex items-center group focus:outline-none"
+            className="flex items-center group focus:outline-none shrink-0"
           >
             <img 
               src="/kshipr-logo.jpg" 
               alt="Kshipr EPC Logo" 
-              className="h-11 sm:h-12 w-auto object-contain"
+              className="h-16 sm:h-20 w-auto object-contain"
             />
           </a>
 
