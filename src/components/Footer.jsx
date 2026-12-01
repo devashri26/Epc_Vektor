@@ -21,12 +21,12 @@ export default function Footer({ navigate, onOpenDemoModal }) {
               <div className="w-8 h-8 rounded-lg bg-white p-1 flex items-center justify-center">
                 <img 
                   src="/vektorepc-logo.png" 
-                  alt="VEKTOR EPC Logo" 
+                  alt="Kshipr EPC Logo" 
                   className="w-full h-full object-contain"
                 />
               </div>
               <span className="text-lg font-bold text-white font-display">
-                VEKTOR <span className="text-[#28639A]">EPC</span>
+                Kshipr <span className="text-[#28639A]">EPC</span>
               </span>
             </div>
             <p className="text-xs leading-relaxed text-slate-400">

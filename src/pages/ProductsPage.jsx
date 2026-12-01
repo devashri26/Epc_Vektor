@@ -115,7 +115,7 @@ export default function ProductsPage({ onOpenDemoModal }) {
               Engineering Services
             </h2>
             <p className="text-sm sm:text-base text-slate-600">
-              Need a specific engineering document? Share your requirements and let VEKTOR EPC assist with preparing the required deliverable.
+              Need a specific engineering document? Share your requirements and let Kshipr EPC assist with preparing the required deliverable.
             </p>
           </div>
 

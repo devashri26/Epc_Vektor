@@ -55,7 +55,7 @@ export default function HomePage({ navigate, onOpenDemoModal }) {
               <div className="rounded-xl overflow-hidden border border-slate-800 shadow-2xl bg-[#101B28]">
                 <img 
                   src="/hero-pid-illustration.jpg" 
-                  alt="VEKTOR EPC Engineering Intelligence" 
+                  alt="Kshipr EPC Engineering Intelligence" 
                   className="w-full h-auto object-cover"
                 />
               </div>
@@ -110,7 +110,7 @@ export default function HomePage({ navigate, onOpenDemoModal }) {
             </div>
 
             <div className="md:col-span-1 p-6 rounded-xl bg-[#142B45] text-white shadow-card">
-              <h3 className="text-sm font-bold text-white font-display tracking-wide">VEKTOR EPC</h3>
+              <h3 className="text-sm font-bold text-white font-display tracking-wide">Kshipr EPC</h3>
             </div>
 
             <div className="flex justify-center text-[#28639A]">

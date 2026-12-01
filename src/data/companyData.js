@@ -1,9 +1,9 @@
 export const COMPANY_INFO = {
-  name: 'VEKTOR EPC',
-  legalName: 'VEKTOR EPC',
+  name: 'Kshipr EPC',
+  legalName: 'Kshipr EPC',
   heroHeading: 'Engineering Intelligence. Simplified.',
   heroSubtitle: 'Smart engineering solutions for P&ID processing and EPC deliverables.',
-  heroIntro: 'VEKTOR EPC provides intelligent engineering solutions designed to simplify documentation, improve data organization and support EPC workflows.',
+  heroIntro: 'Kshipr EPC provides intelligent engineering solutions designed to simplify documentation, improve data organization and support EPC workflows.',
   vision: 'To make engineering information more accessible, organized and connected.',
   mission: 'To simplify engineering workflows through practical technology and automation.',
   focus: 'Engineering intelligence, documentation and EPC automation.',

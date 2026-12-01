@@ -75,7 +75,7 @@ export default function ContactPage() {
           Accept: 'application/json'
         },
         body: JSON.stringify({
-          _subject: `VEKTOR EPC Enquiry - ${formData.company}`,
+          _subject: `Kshipr EPC Enquiry - ${formData.company}`,
           _template: 'table',
           _captcha: 'false',
           name: formData.name.trim(),

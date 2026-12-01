@@ -73,7 +73,7 @@ export default function DemoModal({ isOpen, onClose, initialSubject = '' }) {
           Accept: 'application/json'
         },
         body: JSON.stringify({
-          _subject: `VEKTOR EPC Demo Request - ${formData.company}`,
+          _subject: `Kshipr EPC Demo Request - ${formData.company}`,
           _template: 'table',
           _captcha: 'false',
           name: formData.name.trim(),
@@ -103,7 +103,7 @@ export default function DemoModal({ isOpen, onClose, initialSubject = '' }) {
         <div className="bg-[#101B28] text-white px-6 py-4 flex items-center justify-between">
           <div>
             <h3 className="text-base font-bold font-display text-white">Request a Demo</h3>
-            <p className="text-xs text-slate-400">VEKTOR EPC Engineering Solutions</p>
+            <p className="text-xs text-slate-400">Kshipr EPC Engineering Solutions</p>
           </div>
           <button
             onClick={onClose}

@@ -17,7 +17,7 @@ export default function AboutPage({ onOpenDemoModal }) {
               Engineering a Smarter Future
             </h1>
             <p className="text-base sm:text-lg text-slate-300 leading-relaxed">
-              VEKTOR EPC is focused on developing intelligent solutions that simplify engineering documentation and support modern EPC workflows.
+              Kshipr EPC is focused on developing intelligent solutions that simplify engineering documentation and support modern EPC workflows.
             </p>
           </div>
         </div>
@@ -67,7 +67,7 @@ export default function AboutPage({ onOpenDemoModal }) {
 
         <div className="mt-16 p-8 rounded-2xl bg-[#F4F6F8] border border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="text-sm font-medium text-[#142B45]">
-            Interested in learning how VEKTOR EPC can support your engineering workflows?
+            Interested in learning how Kshipr EPC can support your engineering workflows?
           </p>
           <button
             onClick={() => onOpenDemoModal('Company Overview & Demo')}

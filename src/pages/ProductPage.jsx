@@ -73,7 +73,7 @@ export default function ProductPage({ onOpenDemoModal }) {
         <div className="p-8 rounded-2xl bg-[#142B45] text-white flex flex-col md:flex-row items-center justify-between gap-6 shadow-card">
           <div className="space-y-2 max-w-2xl">
             <h3 className="text-xl font-bold text-white font-display">
-              See What VEKTOR EPC Can Support for Your Team
+              See What Kshipr EPC Can Support for Your Team
             </h3>
             <p className="text-xs sm:text-sm text-slate-200 leading-relaxed">
               Schedule a live overview tailored to your engineering documentation requirements.

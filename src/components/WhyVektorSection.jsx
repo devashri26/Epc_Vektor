@@ -25,7 +25,7 @@ export default function WhyVektorSection({ compact = false }) {
             Key Advantages
           </span>
           <h2 className="text-3xl font-bold text-[#142B45] font-display">
-            Why VEKTOR EPC?
+            Why Kshipr EPC?
           </h2>
           <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
             Advanced engineering automation designed for speed, simplicity and efficiency.

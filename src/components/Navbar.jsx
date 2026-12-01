@@ -36,11 +36,11 @@ export default function Navbar({ currentPath, navigate, onOpenDemoModal }) {
           >
             <img 
               src="/vektorepc-logo.png" 
-              alt="VEKTOR EPC Logo" 
+              alt="Kshipr EPC Logo" 
               className="w-8 h-8 object-contain"
             />
             <span className="text-xl font-bold tracking-tight text-[#142B45] font-display">
-              VEKTOR <span className="text-[#28639A]">EPC</span>
+              क्षिप्र <span className="text-[#28639A]">EPC</span>
             </span>
           </a>
 
