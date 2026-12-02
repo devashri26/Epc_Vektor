@@ -7,7 +7,7 @@ export const COMPANY_INFO = {
   vision: 'To make engineering information more accessible, organized and connected.',
   mission: 'To simplify engineering workflows through practical technology and automation.',
   focus: 'Engineering intelligence, documentation and EPC automation.',
-  contactEmail: 'devashrichakkarwar2006@gmail.com',
+  contactEmail: 'kshiprepc@gmail.com',
   contactPhone: '9561236804',
   navLinks: [
     { name: 'Home', href: '/' },
