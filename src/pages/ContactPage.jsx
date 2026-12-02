@@ -67,9 +67,13 @@ export default function ContactPage() {
     const resolvedIndustry = formData.industry === 'Others' ? formData.customIndustry.trim() : formData.industry;
 
     setSubmitting(true);
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 10000);
+
     try {
       const response = await fetch(`https://formsubmit.co/ajax/${COMPANY_INFO.contactEmail}`, {
         method: 'POST',
+        signal: controller.signal,
         headers: {
           'Content-Type': 'application/json',
           Accept: 'application/json'
@@ -93,8 +97,16 @@ export default function ContactPage() {
 
       setFormSubmitted(true);
     } catch {
-      setValidationError(`Unable to send right now. Please email us directly at ${COMPANY_INFO.contactEmail}.`);
+      const mailSubject = encodeURIComponent(`Kshipr EPC Enquiry - ${formData.company}`);
+      const mailBody = encodeURIComponent(
+        `Name: ${formData.name}\nCompany: ${formData.company}\nEmail: ${formData.businessEmail}\nIndustry: ${resolvedIndustry}\nRequirement: ${formData.requirement}\nMessage: ${formData.message}`
+      );
+      setValidationError(
+        `Email service timed out or is blocked on localhost. Please email us directly at ${COMPANY_INFO.contactEmail} or click below to open your email app.`
+      );
+      window.location.href = `mailto:${COMPANY_INFO.contactEmail}?subject=${mailSubject}&body=${mailBody}`;
     } finally {
+      clearTimeout(timeoutId);
       setSubmitting(false);
     }
   };
@@ -283,7 +295,7 @@ export default function ContactPage() {
                     disabled={submitting}
                     className="px-6 py-2.5 rounded-lg border border-slate-300 hover:bg-slate-50 text-[#142B45] font-semibold text-sm transition-colors disabled:opacity-60"
                   >
-                    {submitting ? 'Sending...' : 'Submit Enquiry'}
+                    Submit Enquiry
                   </button>
                 </div>
               </form>

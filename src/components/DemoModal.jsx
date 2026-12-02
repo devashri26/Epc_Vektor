@@ -65,9 +65,13 @@ export default function DemoModal({ isOpen, onClose, initialSubject = '' }) {
     const resolvedIndustry = formData.industry === 'Others' ? formData.customIndustry.trim() : formData.industry;
 
     setIsSubmitting(true);
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 10000);
+
     try {
       const response = await fetch(`https://formsubmit.co/ajax/${COMPANY_INFO.contactEmail}`, {
         method: 'POST',
+        signal: controller.signal,
         headers: {
           'Content-Type': 'application/json',
           Accept: 'application/json'
@@ -90,8 +94,14 @@ export default function DemoModal({ isOpen, onClose, initialSubject = '' }) {
 
       setIsSubmitted(true);
     } catch {
-      setErrorMsg(`Unable to send right now. Please email us directly at ${COMPANY_INFO.contactEmail}.`);
+      const mailSubject = encodeURIComponent(`Kshipr EPC Demo Request - ${formData.company}`);
+      const mailBody = encodeURIComponent(
+        `Name: ${formData.name}\nCompany: ${formData.company}\nEmail: ${formData.businessEmail}\nIndustry: ${resolvedIndustry}\nMessage: ${formData.message}`
+      );
+      setErrorMsg(`Email service timed out or is blocked on localhost. Opening your email app for ${COMPANY_INFO.contactEmail}.`);
+      window.location.href = `mailto:${COMPANY_INFO.contactEmail}?subject=${mailSubject}&body=${mailBody}`;
     } finally {
+      clearTimeout(timeoutId);
       setIsSubmitting(false);
     }
   };
