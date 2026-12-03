@@ -12,21 +12,21 @@ export const DELIVERABLES_LIST = [
     icon: 'Cpu'
   },
   {
+    id: 'control-loop',
+    name: 'Control Loop',
+    description: 'Structured mapping of connected control loop relationships.',
+    icon: 'Activity'
+  },
+  {
     id: 'line-list',
     name: 'Line List',
     description: 'Organized schedule of process and utility piping lines.',
     icon: 'GitCommit'
   },
   {
-    id: 'piping-mto-summary',
-    name: 'Piping MTO Summary',
-    description: 'Consolidated summary of piping material quantities across drawing sets.',
-    icon: 'Layers'
-  },
-  {
-    id: 'piping-mto-items',
-    name: 'Piping MTO Items',
-    description: 'Itemized breakdown of piping components, valves, and fittings.',
+    id: 'piping-mto',
+    name: 'Piping MTO',
+    description: 'Structured summary and itemized breakdown of piping components.',
     icon: 'Wrench'
   },
   {
@@ -53,6 +53,13 @@ export const TOOLS_OFFERING = [
     icon: 'Cpu'
   },
   {
+    id: 'control-loop-tool',
+    name: 'Control Loop Generator',
+    description: 'Build structured control loop schedules from drawing data.',
+    deliverable: 'Control Loop',
+    icon: 'Activity'
+  },
+  {
     id: 'line-list-tool',
     name: 'Line List Generator',
     description: 'Create organized piping line lists for process and utility systems.',
@@ -60,17 +67,10 @@ export const TOOLS_OFFERING = [
     icon: 'GitCommit'
   },
   {
-    id: 'piping-mto-summary-tool',
-    name: 'Piping MTO Summary Generator',
-    description: 'Generate consolidated piping material take-off summaries.',
-    deliverable: 'Piping MTO Summary',
-    icon: 'Layers'
-  },
-  {
-    id: 'piping-mto-items-tool',
-    name: 'Piping MTO Items Generator',
-    description: 'Produce itemized piping component take-offs from P&ID drawings.',
-    deliverable: 'Piping MTO Items',
+    id: 'piping-mto-tool',
+    name: 'Piping MTO Generator',
+    description: 'Produce structured piping material take-offs from P&ID drawings.',
+    deliverable: 'Piping MTO',
     icon: 'Wrench'
   },
   {
@@ -94,19 +94,19 @@ export const SERVICES_OFFERING = [
     description: 'Prepared control system I/O allocation schedules.'
   },
   {
+    id: 'control-loop-service',
+    name: 'Control Loop Preparation',
+    description: 'Structured control loop documentation prepared for engineering review.'
+  },
+  {
     id: 'line-list-service',
     name: 'Line List Preparation',
     description: 'Organized piping line list documentation prepared for your project.'
   },
   {
-    id: 'piping-mto-summary-service',
-    name: 'Piping MTO Summary Preparation',
-    description: 'Consolidated piping material take-off summaries prepared from drawings.'
-  },
-  {
-    id: 'piping-mto-items-service',
-    name: 'Piping MTO Items Preparation',
-    description: 'Detailed itemized piping material take-off preparation.'
+    id: 'piping-mto-service',
+    name: 'Piping MTO Preparation',
+    description: 'Accurate piping material take-off preparation from drawings.'
   },
   {
     id: 'equipment-schedule-service',
