@@ -88,18 +88,23 @@ export default function DemoModal({ isOpen, onClose, initialSubject = '' }) {
         })
       });
 
-      if (!response.ok) {
-        throw new Error('Submission failed');
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok || result.success === false || result.success === 'false') {
+        throw new Error(result.message || 'Submission failed');
       }
 
       setIsSubmitted(true);
-    } catch {
-      const mailSubject = encodeURIComponent(`Kshipr EPC Demo Request - ${formData.company}`);
-      const mailBody = encodeURIComponent(
-        `Name: ${formData.name}\nCompany: ${formData.company}\nEmail: ${formData.businessEmail}\nIndustry: ${resolvedIndustry}\nMessage: ${formData.message}`
-      );
-      setErrorMsg(`Email service timed out or is blocked on localhost. Opening your email app for ${COMPANY_INFO.contactEmail}.`);
-      window.location.href = `mailto:${COMPANY_INFO.contactEmail}?subject=${mailSubject}&body=${mailBody}`;
+    } catch (err) {
+      if (err.message && err.message.toLowerCase().includes('activat')) {
+        setErrorMsg(`Activation required: Please open ${COMPANY_INFO.contactEmail} (check Inbox & Spam) and click "Activate Form" in the email from FormSubmit.`);
+      } else {
+        const mailSubject = encodeURIComponent(`Kshipr EPC Demo Request - ${formData.company}`);
+        const mailBody = encodeURIComponent(
+          `Name: ${formData.name}\nCompany: ${formData.company}\nEmail: ${formData.businessEmail}\nIndustry: ${resolvedIndustry}\nMessage: ${formData.message}`
+        );
+        setErrorMsg(`Email service timed out or is blocked. Opening your email app for ${COMPANY_INFO.contactEmail}.`);
+        window.location.href = `mailto:${COMPANY_INFO.contactEmail}?subject=${mailSubject}&body=${mailBody}`;
+      }
     } finally {
       clearTimeout(timeoutId);
       setIsSubmitting(false);

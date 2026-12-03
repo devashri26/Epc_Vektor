@@ -91,20 +91,27 @@ export default function ContactPage() {
         })
       });
 
-      if (!response.ok) {
-        throw new Error('Submission failed');
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok || result.success === false || result.success === 'false') {
+        throw new Error(result.message || 'Submission failed');
       }
 
       setFormSubmitted(true);
-    } catch {
-      const mailSubject = encodeURIComponent(`Kshipr EPC Enquiry - ${formData.company}`);
-      const mailBody = encodeURIComponent(
-        `Name: ${formData.name}\nCompany: ${formData.company}\nEmail: ${formData.businessEmail}\nIndustry: ${resolvedIndustry}\nRequirement: ${formData.requirement}\nMessage: ${formData.message}`
-      );
-      setValidationError(
-        `Email service timed out or is blocked on localhost. Please email us directly at ${COMPANY_INFO.contactEmail} or click below to open your email app.`
-      );
-      window.location.href = `mailto:${COMPANY_INFO.contactEmail}?subject=${mailSubject}&body=${mailBody}`;
+    } catch (err) {
+      if (err.message && err.message.toLowerCase().includes('activat')) {
+        setValidationError(
+          `Activation required: Please open ${COMPANY_INFO.contactEmail} (check Inbox & Spam) and click "Activate Form" in the email from FormSubmit.`
+        );
+      } else {
+        const mailSubject = encodeURIComponent(`Kshipr EPC Enquiry - ${formData.company}`);
+        const mailBody = encodeURIComponent(
+          `Name: ${formData.name}\nCompany: ${formData.company}\nEmail: ${formData.businessEmail}\nIndustry: ${resolvedIndustry}\nRequirement: ${formData.requirement}\nMessage: ${formData.message}`
+        );
+        setValidationError(
+          `Email service timed out or is blocked. Please email us directly at ${COMPANY_INFO.contactEmail}.`
+        );
+        window.location.href = `mailto:${COMPANY_INFO.contactEmail}?subject=${mailSubject}&body=${mailBody}`;
+      }
     } finally {
       clearTimeout(timeoutId);
       setSubmitting(false);
